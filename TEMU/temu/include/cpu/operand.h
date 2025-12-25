@@ -20,6 +20,7 @@ typedef struct {
 	uint32_t opcode;
 	uint32_t func;
 	Operand src1, src2, dest;
+	uint32_t mem_addr;
 } Operands;
 
 #endif

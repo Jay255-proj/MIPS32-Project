@@ -1,5 +1,6 @@
 #include "monitor.h"
 #include "helper.h"
+#include "monitor/watchpoint.h"
 
 /* The assembly code of instructions executed is only output to the screen
  * when the number of instructions executed is less than this value.
@@ -26,50 +27,53 @@ void print_bin_instr(uint32_t pc) {
 
 /* Simulate how the MiniMIPS32 CPU works. */
 void cpu_exec(volatile uint32_t n) {
-	
-	uint32_t pc;
-	if(temu_state == END) {
-		printf("Program execution has ended. To restart the program, exit TEMU and run again.\n");
-		return;
-	}
-	temu_state = RUNNING;
+    
+    uint32_t pc;
+    if(temu_state == END) {
+        printf("Program execution has ended. To restart the program, exit TEMU and run again.\n");
+        return;
+    }
+    temu_state = RUNNING;
 
 #ifdef DEBUG
-	volatile uint32_t n_temp = n;
+    volatile uint32_t n_temp = n;
 #endif
 
-	for(; n > 0; n --) {
+    for(; n > 0; n --) {
 
-		pc = cpu.pc & 0x1fffffff;  //map the virtual address to the physical address, e.g. high 3 bits in cpu.pc are cleared
-		
+        pc = cpu.pc & 0x1fffffff;  //map the virtual address to the physical address, e.g. high 3 bits in cpu.pc are cleared
+        
 #ifdef DEBUG
-		uint32_t pc_temp = pc;
-		if((n & 0xffff) == 0) {
-			
-			fputc('.', stderr);
-		}
+        uint32_t pc_temp = pc;
+        if((n & 0xffff) == 0) {
+            
+            fputc('.', stderr);
+        }
 #endif
 
-		/* Execute one instruction, including instruction fetch,
-		 * instruction decode, and the actual execution. */
-		exec(pc);
+        /* Execute one instruction, including instruction fetch,
+         * instruction decode, and the actual execution. */
+        exec(pc);
 
-		cpu.pc += 4;
+        cpu.pc += 4;
 
 #ifdef DEBUG
-		print_bin_instr(pc_temp);
-		strcat(asm_buf, assembly);
-		Log_write("%s\n", asm_buf);
-		if(n_temp < MAX_INSTR_TO_PRINT) {
-			printf("%s\n", asm_buf);
-		}
+        print_bin_instr(pc_temp);
+        strcat(asm_buf, assembly);
+        Log_write("%s\n", asm_buf);
+        if(n_temp < MAX_INSTR_TO_PRINT) {
+            printf("%s\n", asm_buf);
+        }
 #endif
 
-		/* TODO: check watchpoints here. */
+        /* TODO: check watchpoints here. */
+        if (check_wp()) {
+            temu_state = STOP;
+            return;
+        }
 
+        if(temu_state != RUNNING) { return; }
+    }
 
-		if(temu_state != RUNNING) { return; }
-	}
-
-	if(temu_state == RUNNING) { temu_state = STOP; }
+    if(temu_state == RUNNING) { temu_state = STOP; }
 }

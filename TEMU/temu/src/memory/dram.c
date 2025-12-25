@@ -108,7 +108,22 @@ uint32_t dram_read(uint32_t addr, size_t len) {
 		ddr3_read(addr + BURST_LEN, temp + BURST_LEN);
 	}
 
-	return unalign_rw(temp + offset, 4);
+	// 手动读取指定长度的数据
+	uint32_t data = 0;
+	uint8_t *p = temp + offset;
+	
+	if (len == 4) {
+		data = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+	} else if (len == 2) {
+		data = (p[0] << 8) | p[1];
+	} else if (len == 1) {
+		data = p[0];
+	}
+	
+	// 注意：这里 data 已经是按大端序组合的（因为 p[0] 是最高字节）
+	// 所以不需要再字节交换！
+	
+	return data;
 }
 
 void dram_write(uint32_t addr, size_t len, uint32_t data) {
@@ -117,7 +132,21 @@ void dram_write(uint32_t addr, size_t len, uint32_t data) {
 	uint8_t mask[2 * BURST_LEN];
 	memset(mask, 0, 2 * BURST_LEN);
 
-	*(uint32_t *)(temp + offset) = data;
+	uint8_t *p = temp + offset;
+	
+	// 按大端序写入
+	if (len == 4) {
+		p[0] = (data >> 24) & 0xFF;
+		p[1] = (data >> 16) & 0xFF;
+		p[2] = (data >> 8) & 0xFF;
+		p[3] = data & 0xFF;
+	} else if (len == 2) {
+		p[0] = (data >> 8) & 0xFF;
+		p[1] = data & 0xFF;
+	} else if (len == 1) {
+		p[0] = data & 0xFF;
+	}
+	
 	memset(mask + offset, 1, len);
 
 	ddr3_write(addr, temp, mask);

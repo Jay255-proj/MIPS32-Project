@@ -18,8 +18,11 @@ CC := gcc
 CFLAGS := -I$(INCLUDE_DIR) -I$(INCLUDE_DIR)/cpu -I$(INCLUDE_DIR)/memory -I$(INCLUDE_DIR)/monitor -Wall -Werror
 LDFLAGS := -lreadline
 
-# Files to be compiled
-SRCS := $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/memory/*.c) $(wildcard $(SRC_DIR)/cpu/*.c) $(wildcard $(SRC_DIR)/monitor/*.c)
+# Files to be compiled（排除gui.c）
+SRCS := $(wildcard $(SRC_DIR)/*.c) \
+        $(wildcard $(SRC_DIR)/memory/*.c) \
+        $(wildcard $(SRC_DIR)/cpu/*.c) \
+        $(filter-out $(SRC_DIR)/monitor/gui.c, $(wildcard $(SRC_DIR)/monitor/*.c))
 
 TEMU_TARGET := temu
 
@@ -27,9 +30,9 @@ ifeq ($(DEBUG), true)
 CFLAGS += -g
 endif
 
-export	INCLUDE_DIR
-export	SRC_DIR
-export	BUILD_DIR
+export INCLUDE_DIR
+export SRC_DIR
+export BUILD_DIR
 
 # ********************
 # Rules of Compilation
@@ -50,4 +53,4 @@ clean:
 	rm -f -r ./mips_sc/build
 	rm -f log.txt
 	rm -f *.bin
-
+	rm -f trace.txt

@@ -47,7 +47,10 @@ static void load_entry() {
 	fseek(fp, 0, SEEK_SET);
 	ret = fread((void *)(hw_mem + (ENTRY_START & 0x7FFFFFFF)), file_size, 1, fp);  // load .text segment to memory address 0x1fc00000
 	assert(ret == 1);
+	fclose(fp);  // 新增：关闭 inst.bin 文件（原代码遗漏，补充后更规范）
 
+	// 注释掉 data.bin 相关加载代码，跳过数据文件依赖
+	/*
 	fp = fopen("data.bin", "rb");
 	Assert(fp, "Can not open 'data.bin'");
 	fseek(fp, 0, SEEK_END);
@@ -56,6 +59,7 @@ static void load_entry() {
 	ret = fread((void *)(hw_mem + ((ENTRY_START + 0x10000) & 0x7FFFFFFF)), file_size, 1, fp);			// load .data segment to memory address 0x00000000
 
 	fclose(fp);
+	*/
 }
 
 void restart() {
