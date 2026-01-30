@@ -1,10 +1,10 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Sun Dec  7 15:30:33 2025
-// Host        : LAPTOP-476JT8H0 running 64-bit major release  (build 9200)
+// Date        : Thu Jan 29 00:43:14 2026
+// Host        : DESKTOP-D3OTKCS running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
-//               d:/project/cslab/mips/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/data_ram/data_ram_sim_netlist.v
+//               D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/data_ram/data_ram_sim_netlist.v
 // Design      : data_ram
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -59,11 +59,11 @@ module data_ram
   (* c_has_qspo_rst = "0" *) 
   (* c_has_qspo_srst = "0" *) 
   (* c_has_spo = "1" *) 
-  (* c_mem_init_file = "no_coe_file_loaded" *) 
+  (* c_mem_init_file = "data_ram.mif" *) 
   (* c_parser_type = "1" *) 
   (* c_pipeline_stages = "0" *) 
   (* c_qualify_we = "0" *) 
-  (* c_read_mif = "0" *) 
+  (* c_read_mif = "1" *) 
   (* c_reg_a_d_inputs = "0" *) 
   (* c_sync_enable = "1" *) 
   (* c_width = "32" *) 
@@ -94,9 +94,9 @@ endmodule
 (* C_HAS_QDPO_CLK = "0" *) (* C_HAS_QDPO_RST = "0" *) (* C_HAS_QDPO_SRST = "0" *) 
 (* C_HAS_QSPO = "0" *) (* C_HAS_QSPO_CE = "0" *) (* C_HAS_QSPO_RST = "0" *) 
 (* C_HAS_QSPO_SRST = "0" *) (* C_HAS_SPO = "1" *) (* C_HAS_WE = "1" *) 
-(* C_MEM_INIT_FILE = "no_coe_file_loaded" *) (* C_MEM_TYPE = "1" *) (* C_PARSER_TYPE = "1" *) 
+(* C_MEM_INIT_FILE = "data_ram.mif" *) (* C_MEM_TYPE = "1" *) (* C_PARSER_TYPE = "1" *) 
 (* C_PIPELINE_STAGES = "0" *) (* C_QCE_JOINED = "0" *) (* C_QUALIFY_WE = "0" *) 
-(* C_READ_MIF = "0" *) (* C_REG_A_D_INPUTS = "0" *) (* C_REG_DPRA_INPUT = "0" *) 
+(* C_READ_MIF = "1" *) (* C_REG_A_D_INPUTS = "0" *) (* C_REG_DPRA_INPUT = "0" *) 
 (* C_SYNC_ENABLE = "1" *) (* C_WIDTH = "32" *) (* ORIG_REF_NAME = "dist_mem_gen_v8_0_12" *) 
 module data_ram_dist_mem_gen_v8_0_12
    (a,
@@ -17340,7 +17340,7 @@ module data_ram_spram
   (* ram_slice_begin = "10" *) 
   (* ram_slice_end = "10" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_10_10
        (.A(a[7:0]),
         .D(d[10]),
@@ -17353,7 +17353,7 @@ module data_ram_spram
   (* ram_slice_begin = "11" *) 
   (* ram_slice_end = "11" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_11_11
        (.A(a[7:0]),
         .D(d[11]),
@@ -17379,7 +17379,7 @@ module data_ram_spram
   (* ram_slice_begin = "13" *) 
   (* ram_slice_end = "13" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_13_13
        (.A(a[7:0]),
         .D(d[13]),
@@ -17392,7 +17392,7 @@ module data_ram_spram
   (* ram_slice_begin = "14" *) 
   (* ram_slice_end = "14" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_14_14
        (.A(a[7:0]),
         .D(d[14]),
@@ -17405,7 +17405,7 @@ module data_ram_spram
   (* ram_slice_begin = "15" *) 
   (* ram_slice_end = "15" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_15_15
        (.A(a[7:0]),
         .D(d[15]),
@@ -17418,7 +17418,7 @@ module data_ram_spram
   (* ram_slice_begin = "16" *) 
   (* ram_slice_end = "16" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000006)) 
     ram_reg_256_511_16_16
        (.A(a[7:0]),
         .D(d[16]),
@@ -17470,7 +17470,7 @@ module data_ram_spram
   (* ram_slice_begin = "1" *) 
   (* ram_slice_end = "1" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_1_1
        (.A(a[7:0]),
         .D(d[1]),
@@ -17548,7 +17548,7 @@ module data_ram_spram
   (* ram_slice_begin = "25" *) 
   (* ram_slice_end = "25" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000006)) 
     ram_reg_256_511_25_25
        (.A(a[7:0]),
         .D(d[25]),
@@ -17613,7 +17613,7 @@ module data_ram_spram
   (* ram_slice_begin = "2" *) 
   (* ram_slice_end = "2" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_2_2
        (.A(a[7:0]),
         .D(d[2]),
@@ -17626,7 +17626,7 @@ module data_ram_spram
   (* ram_slice_begin = "30" *) 
   (* ram_slice_end = "30" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000006)) 
     ram_reg_256_511_30_30
        (.A(a[7:0]),
         .D(d[30]),
@@ -17652,7 +17652,7 @@ module data_ram_spram
   (* ram_slice_begin = "3" *) 
   (* ram_slice_end = "3" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_3_3
        (.A(a[7:0]),
         .D(d[3]),
@@ -17665,7 +17665,7 @@ module data_ram_spram
   (* ram_slice_begin = "4" *) 
   (* ram_slice_end = "4" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_4_4
        (.A(a[7:0]),
         .D(d[4]),
@@ -17678,7 +17678,7 @@ module data_ram_spram
   (* ram_slice_begin = "5" *) 
   (* ram_slice_end = "5" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_5_5
        (.A(a[7:0]),
         .D(d[5]),
@@ -17691,7 +17691,7 @@ module data_ram_spram
   (* ram_slice_begin = "6" *) 
   (* ram_slice_end = "6" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_6_6
        (.A(a[7:0]),
         .D(d[6]),
@@ -17704,7 +17704,7 @@ module data_ram_spram
   (* ram_slice_begin = "7" *) 
   (* ram_slice_end = "7" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_7_7
        (.A(a[7:0]),
         .D(d[7]),
@@ -17717,7 +17717,7 @@ module data_ram_spram
   (* ram_slice_begin = "8" *) 
   (* ram_slice_end = "8" *) 
   RAM256X1S #(
-    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000000)) 
+    .INIT(256'h0000000000000000000000000000000000000000000000000000000000000004)) 
     ram_reg_256_511_8_8
        (.A(a[7:0]),
         .D(d[8]),

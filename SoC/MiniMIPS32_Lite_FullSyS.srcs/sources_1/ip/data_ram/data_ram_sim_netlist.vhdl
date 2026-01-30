@@ -1,10 +1,10 @@
 -- Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
--- Date        : Sun Dec  7 15:30:33 2025
--- Host        : LAPTOP-476JT8H0 running 64-bit major release  (build 9200)
+-- Date        : Thu Jan 29 00:43:15 2026
+-- Host        : DESKTOP-D3OTKCS running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
---               d:/project/cslab/mips/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/data_ram/data_ram_sim_netlist.vhdl
+--               D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/data_ram/data_ram_sim_netlist.vhdl
 -- Design      : data_ram
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -25494,7 +25494,7 @@ ram_reg_256_511_0_0_i_2: unisim.vcomponents.LUT2
     );
 ram_reg_256_511_10_10: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25505,7 +25505,7 @@ ram_reg_256_511_10_10: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_11_11: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25527,7 +25527,7 @@ ram_reg_256_511_12_12: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_13_13: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25538,7 +25538,7 @@ ram_reg_256_511_13_13: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_14_14: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25549,7 +25549,7 @@ ram_reg_256_511_14_14: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_15_15: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25560,7 +25560,7 @@ ram_reg_256_511_15_15: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_16_16: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000006"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25604,7 +25604,7 @@ ram_reg_256_511_19_19: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_1_1: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25670,7 +25670,7 @@ ram_reg_256_511_24_24: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_25_25: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000006"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25725,7 +25725,7 @@ ram_reg_256_511_29_29: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_2_2: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25736,7 +25736,7 @@ ram_reg_256_511_2_2: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_30_30: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000006"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25758,7 +25758,7 @@ ram_reg_256_511_31_31: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_3_3: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25769,7 +25769,7 @@ ram_reg_256_511_3_3: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_4_4: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25780,7 +25780,7 @@ ram_reg_256_511_4_4: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_5_5: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25791,7 +25791,7 @@ ram_reg_256_511_5_5: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_6_6: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25802,7 +25802,7 @@ ram_reg_256_511_6_6: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_7_7: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -25813,7 +25813,7 @@ ram_reg_256_511_7_7: unisim.vcomponents.RAM256X1S
     );
 ram_reg_256_511_8_8: unisim.vcomponents.RAM256X1S
     generic map(
-      INIT => X"0000000000000000000000000000000000000000000000000000000000000000"
+      INIT => X"0000000000000000000000000000000000000000000000000000000000000004"
     )
         port map (
       A(7 downto 0) => a(7 downto 0),
@@ -47084,7 +47084,7 @@ entity data_ram_dist_mem_gen_v8_0_12 is
   attribute C_HAS_WE : integer;
   attribute C_HAS_WE of data_ram_dist_mem_gen_v8_0_12 : entity is 1;
   attribute C_MEM_INIT_FILE : string;
-  attribute C_MEM_INIT_FILE of data_ram_dist_mem_gen_v8_0_12 : entity is "no_coe_file_loaded";
+  attribute C_MEM_INIT_FILE of data_ram_dist_mem_gen_v8_0_12 : entity is "data_ram.mif";
   attribute C_MEM_TYPE : integer;
   attribute C_MEM_TYPE of data_ram_dist_mem_gen_v8_0_12 : entity is 1;
   attribute C_PARSER_TYPE : integer;
@@ -47096,7 +47096,7 @@ entity data_ram_dist_mem_gen_v8_0_12 is
   attribute C_QUALIFY_WE : integer;
   attribute C_QUALIFY_WE of data_ram_dist_mem_gen_v8_0_12 : entity is 0;
   attribute C_READ_MIF : integer;
-  attribute C_READ_MIF of data_ram_dist_mem_gen_v8_0_12 : entity is 0;
+  attribute C_READ_MIF of data_ram_dist_mem_gen_v8_0_12 : entity is 1;
   attribute C_REG_A_D_INPUTS : integer;
   attribute C_REG_A_D_INPUTS of data_ram_dist_mem_gen_v8_0_12 : entity is 0;
   attribute C_REG_DPRA_INPUT : integer;
@@ -47296,7 +47296,7 @@ architecture STRUCTURE of data_ram is
   attribute c_has_spo : integer;
   attribute c_has_spo of U0 : label is 1;
   attribute c_mem_init_file : string;
-  attribute c_mem_init_file of U0 : label is "no_coe_file_loaded";
+  attribute c_mem_init_file of U0 : label is "data_ram.mif";
   attribute c_parser_type : integer;
   attribute c_parser_type of U0 : label is 1;
   attribute c_pipeline_stages : integer;
@@ -47304,7 +47304,7 @@ architecture STRUCTURE of data_ram is
   attribute c_qualify_we : integer;
   attribute c_qualify_we of U0 : label is 0;
   attribute c_read_mif : integer;
-  attribute c_read_mif of U0 : label is 0;
+  attribute c_read_mif of U0 : label is 1;
   attribute c_reg_a_d_inputs : integer;
   attribute c_reg_a_d_inputs of U0 : label is 0;
   attribute c_sync_enable : integer;

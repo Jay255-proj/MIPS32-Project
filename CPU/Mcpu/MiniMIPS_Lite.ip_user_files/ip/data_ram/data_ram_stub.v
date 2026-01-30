@@ -1,10 +1,10 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Sun Nov 30 00:21:04 2025
-// Host        : LAPTOP-476JT8H0 running 64-bit major release  (build 9200)
+// Date        : Thu Jan 29 16:53:12 2026
+// Host        : DESKTOP-D3OTKCS running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub
-//               d:/project/cslab/lab/Scpu/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/data_ram/data_ram_stub.v
+//               D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/data_ram/data_ram_stub.v
 // Design      : data_ram
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7z020clg400-1

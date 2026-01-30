@@ -1,0 +1,3 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sim_1/new/tb_MiniMIPS32_Lite_FullSyS.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_MiniMIPS32_Lite_FullSyS
+WARNING: [VRFC 10-2019] loop variable declaration is not allowed in this mode of verilog [D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sim_1/new/tb_MiniMIPS32_Lite_FullSyS.v:41]

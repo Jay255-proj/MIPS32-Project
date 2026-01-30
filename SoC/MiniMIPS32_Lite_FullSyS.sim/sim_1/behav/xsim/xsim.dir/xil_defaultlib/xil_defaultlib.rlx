@@ -1,0 +1,16 @@
+0.6
+2018.3
+Dec  7 2018
+00:33:28
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.sim/sim_1/behav/xsim/glbl.v,1544155481,verilog,,,,glbl,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sim_1/new/tb_MiniMIPS32_Lite_FullSyS.v,1769706811,verilog,,,,tb_MiniMIPS32_Lite_FullSyS,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/data_ram/sim/data_ram.v,1769617317,verilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/inst_rom/sim/inst_rom.v,,data_ram,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/ip/inst_rom/sim/inst_rom.v,1769617908,verilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/alu.v,,inst_rom,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/BaudTickGen.sv,1769494818,systemVerilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/MiniMIPS32_Lite_FullSyS.sv,,BaudTickGen,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/MiniMIPS32_Lite_FullSyS.sv,1769706773,systemVerilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/async_receiver.sv,,MiniMIPS32_Lite_FullSyS,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/alu.v,1769495041,verilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/mips_cpu.v,,alu,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/async_receiver.sv,1769494818,systemVerilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/async_transmitter.sv,,async_receiver,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/async_transmitter.sv,1769494818,systemVerilog,,D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/x7seg.sv,,async_transmitter,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/mips_cpu.v,1769706372,verilog,,,,mips_cpu,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/top.v,1769494818,verilog,,,,top,,,,,,,,
+D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.srcs/sources_1/new/x7seg.sv,1769494818,systemVerilog,,,,seg_decoder;x7seg,,,,,,,,

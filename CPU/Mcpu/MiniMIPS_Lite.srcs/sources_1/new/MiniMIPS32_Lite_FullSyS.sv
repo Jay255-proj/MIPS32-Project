@@ -28,10 +28,13 @@ module MiniMIPS32_Lite_FullSyS(
     wire [ 4:0] debug_wb_rf_wnum;  // 供调试使用的PC值，上板测试时务必删除该信号 
     wire [31:0] debug_wb_rf_wdata;  // 供调试使用的PC值，上板测试时务必删除该信号 
 
-     /* ---------TODO---------
-     * 添加 data_ram 相关信号
-     * 实例化 MiniMIPS32_Lite 中连接 data_ram 相关信号
-     * ---------------------- */
+    // 数据存储器信号
+    logic        dce;         // 使能
+    logic        dwe;         // 写使能
+    logic [31:0] daddr;       // 地址
+    logic [31:0] din;         // 写入的数据
+    logic [ 3:0] dsel;        // 字节选择信号
+    logic [31:0] dout;        // 读取的数据
     
     logic [31:0] iaddr;
     logic [31:0] inst;
@@ -42,6 +45,13 @@ module MiniMIPS32_Lite_FullSyS(
         
         .iaddr(iaddr),
         .inst(inst),
+        
+        .dce(dce),
+        .dwe(dwe),
+        .daddr(daddr),
+        .din(din),
+        .dsel(dsel),
+        .dout(dout),
         
         .debug_wb_pc(debug_wb_pc),
         .debug_wb_rf_wen(debug_wb_rf_wen),
@@ -54,7 +64,12 @@ module MiniMIPS32_Lite_FullSyS(
       .spo(inst)  // output wire [31 : 0] spo
     );
     
-    /* ---------TODO---------
-     * 实例化 data_ram
-     * ---------------------- */
+    data_ram data_ram0 (
+      .a(daddr[15:2]),        // 字地址
+      .d(din),                // 写入数据
+      .clk(cpu_clk),          
+      .we(dwe & dce),         // 写使能
+      .spo(dout)              // 读出数据
+    );
+    
 endmodule

@@ -8,6 +8,13 @@ module MiniMIPS32_Lite(
     output wire [`INST_ADDR_BUS] iaddr,
     input  wire [`INST_BUS]      inst,
     
+    output wire                  dce,         // 数据存储器使能
+    output wire                  dwe,         // 数据存储器写使能
+    output wire [`DATA_ADDR_BUS] daddr,       // 数据存储器地址
+    output wire [`DATA_BUS]      din,         // 写入数据存储器的数据
+    output wire [`BSEL_BUS]      dsel,        // 字节选择信号
+    input  wire [`DATA_BUS]      dout,        // 从数据存储器读取的数据
+    
     output wire [`INST_ADDR_BUS]  debug_wb_pc,       // 供调试使用的PC值，上板测试时务必删除该信号
     output wire                   debug_wb_rf_wen,   // 供调试使用的PC值，上板测试时务必删除该信号
     output wire [`REG_ADDR_BUS  ] debug_wb_rf_wnum,  // 供调试使用的PC值，上板测试时务必删除该信号
