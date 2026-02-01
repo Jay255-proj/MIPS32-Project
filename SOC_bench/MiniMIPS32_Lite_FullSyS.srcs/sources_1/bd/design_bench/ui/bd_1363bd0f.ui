@@ -1,0 +1,27 @@
+{
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 6.8.11  2018-08-07 bk=1.4403 VDI=40 GEI=35 GUI=JA:9.0 non-TLS
+#  -string -flagsOSRD
+preplace port DDR_0 -pg 1 -y -50 -defaultsOSRD
+preplace port FIXED_IO_0 -pg 1 -y -30 -defaultsOSRD
+preplace inst cg_fpga_0 -pg 1 -lvl 2 -y 30 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -y -90 -defaultsOSRD
+preplace inst top_0 -pg 1 -lvl 1 -y 110 -defaultsOSRD
+preplace netloc cg_fpga_0_gpio_sw_1 1 0 3 -230 240 NJ 240 600
+preplace netloc cg_fpga_0_DDR 1 2 1 N
+preplace netloc top_0_txd 1 1 1 220
+preplace netloc cg_fpga_0_gpio_sw_2 1 0 3 -220 250 NJ 250 590
+preplace netloc clk_wiz_0_locked 1 0 2 -240 -10 190
+preplace netloc cg_fpga_0_btn_rst 1 0 3 -250 -160 NJ -160 630
+preplace netloc top_0_led 1 1 1 210
+preplace netloc cg_fpga_0_clk_100M 1 0 3 -250 230 NJ 230 610
+preplace netloc cg_fpga_0_FIXED_IO 1 2 1 N
+preplace netloc top_0_seg_data 1 1 1 240
+preplace netloc clk_wiz_0_clk_out1 1 0 2 -210 0 200
+preplace netloc top_0_seg_cs 1 1 1 230
+preplace netloc cg_fpga_0_btn 1 0 3 -210 220 NJ 220 620
+preplace netloc cg_fpga_0_tx_0 1 0 3 -240 260 NJ 260 580
+levelinfo -pg 1 -270 60 440 650 -top -170 -bot 380
+"
+}
+

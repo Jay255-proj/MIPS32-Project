@@ -4,6 +4,10 @@ module ifid_reg (
 	input  wire 						cpu_clk_50M,
 	input  wire 						cpu_rst_n,
 
+	// 流水线控制信号
+	input  wire                        stall,          // 暂停信号
+	input  wire                        flush,          // 冲刷信号（分支跳转时）
+
 	// 来自取指阶段的信息  
 	input  wire [`INST_ADDR_BUS]       if_pc,
 	input  wire [`INST_ADDR_BUS]       if_debug_wb_pc, // 供调试使用的PC值，上板测试时务必删除该信号
@@ -23,6 +27,18 @@ module ifid_reg (
 			id_pc 	<= `PC_INIT;
 			id_inst  <= `ZERO_WORD;
 			id_debug_wb_pc <= `PC_INIT;   // 上板测试时务必删除该语句
+		end
+		// 冲刷流水线（插入气泡）
+		else if (flush) begin
+			id_pc 	<= `PC_INIT;
+			id_inst  <= `ZERO_WORD;       // 插入NOP指令（sll $0,$0,0）
+			id_debug_wb_pc <= `PC_INIT;   // 上板测试时务必删除该语句
+		end
+		// 暂停时保持不变
+		else if (stall) begin
+			id_pc 	<= id_pc;
+			id_inst  <= id_inst;
+			id_debug_wb_pc <= id_debug_wb_pc;   // 上板测试时务必删除该语句
 		end
 		// 将来自取指阶段的信息寄存并送至译码阶段
 		else begin

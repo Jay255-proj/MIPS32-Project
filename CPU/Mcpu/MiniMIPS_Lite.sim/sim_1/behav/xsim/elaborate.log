@@ -25,6 +25,8 @@ Compiling module xil_defaultlib.wb_stage
 Compiling module xil_defaultlib.MiniMIPS32_Lite
 Compiling module dist_mem_gen_v8_0_12.dist_mem_gen_v8_0_12(C_FAMILY="z...
 Compiling module xil_defaultlib.inst_rom
+Compiling module dist_mem_gen_v8_0_12.dist_mem_gen_v8_0_12(C_FAMILY="z...
+Compiling module xil_defaultlib.data_ram
 Compiling module xil_defaultlib.MiniMIPS32_Lite_FullSyS
 Compiling module xil_defaultlib.tb_MiniMIPS32_Lite_FullSyS
 Compiling module xil_defaultlib.glbl

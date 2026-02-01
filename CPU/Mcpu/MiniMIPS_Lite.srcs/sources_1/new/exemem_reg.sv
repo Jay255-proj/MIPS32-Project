@@ -9,6 +9,8 @@ module exemem_reg (
     input  wire [`REG_ADDR_BUS] exe_wa,
     input  wire                 exe_wreg,
     input  wire [`REG_BUS 	  ] exe_wd,
+    input  wire                 exe_mreg,         // 是否从存储器读数据
+    input  wire [`REG_BUS     ] exe_din,          // store数据
     input  wire [`INST_ADDR_BUS]  exe_debug_wb_pc, // 供调试使用的PC值，上板测试时务必删除该信号
     
     // 送到访存阶段的信息 
@@ -16,15 +18,19 @@ module exemem_reg (
     output reg  [`REG_ADDR_BUS] mem_wa,
     output reg                  mem_wreg,
     output reg  [`REG_BUS 	  ] mem_wd,
+    output reg                  mem_mreg,         // 是否从存储器读数据
+    output reg  [`REG_BUS     ] mem_din,          // store数据
     output reg  [`INST_ADDR_BUS]  mem_debug_wb_pc  // 供调试使用的PC值，上板测试时务必删除该信号
     );
 
     always @(posedge cpu_clk_50M) begin
     if (cpu_rst_n == `RST_ENABLE) begin
-        mem_aluop              <= `MINIMIPS32_SLL;
+        mem_aluop              <= `MINIMIPS32_NOP;
         mem_wa 				   <= `REG_NOP;
         mem_wreg   			   <= `WRITE_DISABLE;
         mem_wd   			   <= `ZERO_WORD;
+        mem_mreg               <= 1'b0;
+        mem_din                <= `ZERO_WORD;
         mem_debug_wb_pc        <= `PC_INIT;   // 上板测试时务必删除该语句
     end
     else begin
@@ -32,6 +38,8 @@ module exemem_reg (
         mem_wa 				   <= exe_wa;
         mem_wreg 			   <= exe_wreg;
         mem_wd 		    	   <= exe_wd;
+        mem_mreg               <= exe_mreg;
+        mem_din                <= exe_din;
         mem_debug_wb_pc        <= exe_debug_wb_pc;   // 上板测试时务必删除该语句
     end
   end

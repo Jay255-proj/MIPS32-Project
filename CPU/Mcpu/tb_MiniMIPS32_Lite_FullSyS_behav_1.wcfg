@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_MiniMIPS32_Lite_FullSyS_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_MiniMIPS32_Lite_FullSyS" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="1177200000fs"></ZoomStartTime>
+      <ZoomEndTime time="1626200001fs"></ZoomEndTime>
+      <Cursor1Time time="1419700000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="230"></NameColumnWidth>
+      <ValueColumnWidth column_width="113"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="13" />
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/sys_clk" type="logic">
+      <obj_property name="ElementShortName">sys_clk</obj_property>
+      <obj_property name="ObjectShortName">sys_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/sys_rst_n" type="logic">
+      <obj_property name="ElementShortName">sys_rst_n</obj_property>
+      <obj_property name="ObjectShortName">sys_rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/cpu_clk" type="logic">
+      <obj_property name="ElementShortName">cpu_clk</obj_property>
+      <obj_property name="ObjectShortName">cpu_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/cpu_rst_n" type="logic">
+      <obj_property name="ElementShortName">cpu_rst_n</obj_property>
+      <obj_property name="ObjectShortName">cpu_rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/debug_wb_pc" type="array">
+      <obj_property name="ElementShortName">debug_wb_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">debug_wb_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/debug_wb_rf_wen" type="logic">
+      <obj_property name="ElementShortName">debug_wb_rf_wen</obj_property>
+      <obj_property name="ObjectShortName">debug_wb_rf_wen</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/debug_wb_rf_wnum" type="array">
+      <obj_property name="ElementShortName">debug_wb_rf_wnum[4:0]</obj_property>
+      <obj_property name="ObjectShortName">debug_wb_rf_wnum[4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/debug_wb_rf_wdata" type="array">
+      <obj_property name="ElementShortName">debug_wb_rf_wdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">debug_wb_rf_wdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/inst" type="array">
+      <obj_property name="ElementShortName">inst[31:0]</obj_property>
+      <obj_property name="ObjectShortName">inst[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/pc" type="array">
+      <obj_property name="ElementShortName">pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/prev_pc" type="array">
+      <obj_property name="ElementShortName">prev_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">prev_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/cycle_count" type="array">
+      <obj_property name="ElementShortName">cycle_count[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cycle_count[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_MiniMIPS32_Lite_FullSyS/same_pc_count" type="array">
+      <obj_property name="ElementShortName">same_pc_count[31:0]</obj_property>
+      <obj_property name="ObjectShortName">same_pc_count[31:0]</obj_property>
+   </wvobject>
+</wave_config>

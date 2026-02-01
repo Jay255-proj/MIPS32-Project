@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1'
+HD_PWD='D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

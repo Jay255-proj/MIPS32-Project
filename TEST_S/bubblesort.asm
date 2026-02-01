@@ -1,0 +1,287 @@
+
+build/bubblesort:     file format elf32-tradlittlemips
+build/bubblesort
+
+
+Disassembly of section .text:
+
+80000000 <__start>:
+80000000:	3c1d8001 	lui	sp,0x8001
+80000004:	37bd0000 	ori	sp,sp,0x0
+80000008:	3c11bfd0 	lui	s1,0xbfd0
+8000000c:	3c11bfd0 	lui	s1,0xbfd0
+
+80000010 <wait_for_s>:
+wait_for_s():
+80000010:	822803fc 	lb	t0,1020(s1)
+80000014:	00000000 	nop
+80000018:	31080002 	andi	t0,t0,0x2
+8000001c:	1100fffc 	beqz	t0,80000010 <wait_for_s>
+80000020:	00000000 	nop
+80000024:	822403f8 	lb	a0,1016(s1)
+80000028:	24080073 	li	t0,115
+8000002c:	00884826 	xor	t1,a0,t0
+80000030:	1520fff7 	bnez	t1,80000010 <wait_for_s>
+80000034:	00000000 	nop
+80000038:	3c048000 	lui	a0,0x8000
+8000003c:	34840000 	ori	a0,a0,0x0
+80000040:	2405000a 	li	a1,10
+80000044:	24100000 	li	s0,0
+80000048:	24b1ffff 	addiu	s1,a1,-1
+
+8000004c <outer_loop>:
+outer_loop():
+8000004c:	24120000 	li	s2,0
+80000050:	26130000 	addiu	s3,s0,0
+80000054:	2408ffff 	li	t0,-1
+80000058:	02684826 	xor	t1,s3,t0
+8000005c:	25290001 	addiu	t1,t1,1
+80000060:	0229a021 	addu	s4,s1,t1
+
+80000064 <inner_loop>:
+inner_loop():
+80000064:	00124080 	sll	t0,s2,0x2
+80000068:	00884021 	addu	t0,a0,t0
+8000006c:	8d090000 	lw	t1,0(t0)
+80000070:	8d0a0004 	lw	t2,4(t0)
+80000074:	00095fc3 	sra	t3,t1,0x1f
+80000078:	000a67c3 	sra	t4,t2,0x1f
+8000007c:	016c6826 	xor	t5,t3,t4
+80000080:	31ad0001 	andi	t5,t5,0x1
+80000084:	240e0000 	li	t6,0
+80000088:	15a0000d 	bnez	t5,800000c0 <diff_sign>
+8000008c:	00000000 	nop
+80000090:	240fffff 	li	t7,-1
+80000094:	014fc026 	xor	t8,t2,t7
+80000098:	27180001 	addiu	t8,t8,1
+8000009c:	0138c821 	addu	t9,t1,t8
+800000a0:	00197fc3 	sra	t7,t9,0x1f
+800000a4:	31ef0001 	andi	t7,t7,0x1
+800000a8:	1320000b 	beqz	t9,800000d8 <compare_done>
+800000ac:	00000000 	nop
+800000b0:	11e00008 	beqz	t7,800000d4 <need_swap>
+800000b4:	00000000 	nop
+800000b8:	10000007 	b	800000d8 <compare_done>
+800000bc:	00000000 	nop
+
+800000c0 <diff_sign>:
+diff_sign():
+800000c0:	316f0001 	andi	t7,t3,0x1
+800000c4:	11e00003 	beqz	t7,800000d4 <need_swap>
+800000c8:	00000000 	nop
+800000cc:	10000002 	b	800000d8 <compare_done>
+800000d0:	00000000 	nop
+
+800000d4 <need_swap>:
+need_swap():
+800000d4:	240e0001 	li	t6,1
+
+800000d8 <compare_done>:
+compare_done():
+800000d8:	11c00005 	beqz	t6,800000f0 <no_swap>
+800000dc:	00000000 	nop
+800000e0:	ad0a0000 	sw	t2,0(t0)
+800000e4:	ad090004 	sw	t1,4(t0)
+800000e8:	3c09bfd0 	lui	t1,0xbfd0
+800000ec:	a1320000 	sb	s2,0(t1)
+
+800000f0 <no_swap>:
+no_swap():
+800000f0:	26520001 	addiu	s2,s2,1
+800000f4:	2408ffff 	li	t0,-1
+800000f8:	02884826 	xor	t1,s4,t0
+800000fc:	25290001 	addiu	t1,t1,1
+80000100:	02495021 	addu	t2,s2,t1
+80000104:	000a5fc3 	sra	t3,t2,0x1f
+80000108:	316b0001 	andi	t3,t3,0x1
+8000010c:	1560ffd5 	bnez	t3,80000064 <inner_loop>
+80000110:	00000000 	nop
+80000114:	26100001 	addiu	s0,s0,1
+80000118:	02114026 	xor	t0,s0,s1
+8000011c:	1500ffcb 	bnez	t0,8000004c <outer_loop>
+80000120:	00000000 	nop
+80000124:	3c108000 	lui	s0,0x8000
+80000128:	36100120 	ori	s0,s0,0x120
+
+8000012c <write_result>:
+write_result():
+8000012c:	82040000 	lb	a0,0(s0)
+80000130:	26100001 	addiu	s0,s0,1
+80000134:	3c11bfd0 	lui	s1,0xbfd0
+
+80000138 <result_wait>:
+result_wait():
+80000138:	822803fc 	lb	t0,1020(s1)
+8000013c:	00000000 	nop
+80000140:	31080001 	andi	t0,t0,0x1
+80000144:	1100fffc 	beqz	t0,80000138 <result_wait>
+80000148:	00000000 	nop
+8000014c:	a22403f8 	sb	a0,1016(s1)
+80000150:	1480fff6 	bnez	a0,8000012c <write_result>
+80000154:	00000000 	nop
+80000158:	3c108000 	lui	s0,0x8000
+8000015c:	36100000 	ori	s0,s0,0x0
+80000160:	24110000 	li	s1,0
+80000164:	2412000a 	li	s2,10
+
+80000168 <print_array_sorted>:
+print_array_sorted():
+80000168:	8e040000 	lw	a0,0(s0)
+8000016c:	3c0f8000 	lui	t7,0x8000
+80000170:	35ef0184 	ori	t7,t7,0x184
+80000174:	3c188000 	lui	t8,0x8000
+80000178:	371801e8 	ori	t8,t8,0x1e8
+8000017c:	0300c809 	jalr	t9,t8
+80000180:	00000000 	nop
+
+80000184 <print_array_sorted_done>:
+print_array_sorted_done():
+80000184:	26310001 	addiu	s1,s1,1
+80000188:	02324026 	xor	t0,s1,s2
+8000018c:	1100000c 	beqz	t0,800001c0 <print_array_sorted_end>
+80000190:	00000000 	nop
+80000194:	3c13bfd0 	lui	s3,0xbfd0
+
+80000198 <space_wait2>:
+space_wait2():
+80000198:	826803fc 	lb	t0,1020(s3)
+8000019c:	00000000 	nop
+800001a0:	31080001 	andi	t0,t0,0x1
+800001a4:	1100fffc 	beqz	t0,80000198 <space_wait2>
+800001a8:	00000000 	nop
+800001ac:	24090020 	li	t1,32
+800001b0:	a26903f8 	sb	t1,1016(s3)
+800001b4:	26100004 	addiu	s0,s0,4
+800001b8:	1000ffeb 	b	80000168 <print_array_sorted>
+800001bc:	00000000 	nop
+
+800001c0 <print_array_sorted_end>:
+print_array_sorted_end():
+800001c0:	3c13bfd0 	lui	s3,0xbfd0
+
+800001c4 <newline_wait2>:
+newline_wait2():
+800001c4:	826803fc 	lb	t0,1020(s3)
+800001c8:	00000000 	nop
+800001cc:	31080001 	andi	t0,t0,0x1
+800001d0:	1100fffc 	beqz	t0,800001c4 <newline_wait2>
+800001d4:	00000000 	nop
+800001d8:	2409000a 	li	t1,10
+800001dc:	a26903f8 	sb	t1,1016(s3)
+
+800001e0 <end>:
+end():
+800001e0:	1000ffff 	b	800001e0 <end>
+800001e4:	00000000 	nop
+
+800001e8 <putint_start>:
+putint_start():
+800001e8:	27bdfff8 	addiu	sp,sp,-8
+800001ec:	afa40004 	sw	a0,4(sp)
+800001f0:	afaf0000 	sw	t7,0(sp)
+800001f4:	000447c3 	sra	t0,a0,0x1f
+800001f8:	31080001 	andi	t0,t0,0x1
+800001fc:	1100000c 	beqz	t0,80000230 <putint_positive>
+80000200:	00000000 	nop
+80000204:	3c09bfd0 	lui	t1,0xbfd0
+
+80000208 <neg_wait>:
+neg_wait():
+80000208:	812a03fc 	lb	t2,1020(t1)
+8000020c:	00000000 	nop
+80000210:	314a0001 	andi	t2,t2,0x1
+80000214:	1140fffc 	beqz	t2,80000208 <neg_wait>
+80000218:	00000000 	nop
+8000021c:	240a002d 	li	t2,45
+80000220:	a12a03f8 	sb	t2,1016(t1)
+80000224:	240affff 	li	t2,-1
+80000228:	008a2026 	xor	a0,a0,t2
+8000022c:	24840001 	addiu	a0,a0,1
+
+80000230 <putint_positive>:
+putint_positive():
+80000230:	24080000 	li	t0,0
+80000234:	2409000a 	li	t1,10
+
+80000238 <putint_convert>:
+putint_convert():
+80000238:	240a0000 	li	t2,0
+
+8000023c <putint_div>:
+putint_div():
+8000023c:	240bffff 	li	t3,-1
+80000240:	012b6026 	xor	t4,t1,t3
+80000244:	258c0001 	addiu	t4,t4,1
+80000248:	008c6821 	addu	t5,a0,t4
+8000024c:	000d77c3 	sra	t6,t5,0x1f
+80000250:	31ce0001 	andi	t6,t6,0x1
+80000254:	15c00006 	bnez	t6,80000270 <putint_div_done>
+80000258:	00000000 	nop
+8000025c:	254a0001 	addiu	t2,t2,1
+80000260:	24040000 	li	a0,0
+80000264:	008d2021 	addu	a0,a0,t5
+80000268:	1000fff4 	b	8000023c <putint_div>
+8000026c:	00000000 	nop
+
+80000270 <putint_div_done>:
+putint_div_done():
+80000270:	248b0030 	addiu	t3,a0,48
+80000274:	27bdffff 	addiu	sp,sp,-1
+80000278:	a3ab0000 	sb	t3,0(sp)
+8000027c:	25080001 	addiu	t0,t0,1
+80000280:	24040000 	li	a0,0
+80000284:	008a2021 	addu	a0,a0,t2
+80000288:	10800003 	beqz	a0,80000298 <putint_print>
+8000028c:	00000000 	nop
+80000290:	1000ffe9 	b	80000238 <putint_convert>
+80000294:	00000000 	nop
+
+80000298 <putint_print>:
+putint_print():
+80000298:	1100000d 	beqz	t0,800002d0 <putint_end>
+8000029c:	00000000 	nop
+800002a0:	83a40000 	lb	a0,0(sp)
+800002a4:	27bd0001 	addiu	sp,sp,1
+800002a8:	3c09bfd0 	lui	t1,0xbfd0
+
+800002ac <digit_wait>:
+digit_wait():
+800002ac:	812a03fc 	lb	t2,1020(t1)
+800002b0:	00000000 	nop
+800002b4:	314a0001 	andi	t2,t2,0x1
+800002b8:	1140fffc 	beqz	t2,800002ac <digit_wait>
+800002bc:	00000000 	nop
+800002c0:	a12403f8 	sb	a0,1016(t1)
+800002c4:	2508ffff 	addiu	t0,t0,-1
+800002c8:	1500fff3 	bnez	t0,80000298 <putint_print>
+800002cc:	00000000 	nop
+
+800002d0 <putint_end>:
+putint_end():
+800002d0:	8faf0000 	lw	t7,0(sp)
+800002d4:	8fa40004 	lw	a0,4(sp)
+800002d8:	27bd0008 	addiu	sp,sp,8
+800002dc:	25f80000 	addiu	t8,t7,0
+800002e0:	0300c809 	jalr	t9,t8
+800002e4:	00000000 	nop
+
+Disassembly of section .data:
+
+80010000 <array>:
+array():
+80010000:	0000002d 	0x2d
+80010004:	00000017 	0x17
+80010008:	00000043 	sra	zero,zero,0x1
+8001000c:	0000000c 	syscall
+80010010:	00000059 	0x59
+80010014:	00000022 	neg	zero,zero
+80010018:	00000038 	0x38
+8001001c:	0000004e 	0x4e
+80010020:	0000005a 	0x5a
+80010024:	0000000b 	0xb
+
+Disassembly of section .reginfo:
+
+00000000 <.reginfo>:
+   0:	231fff30 	addi	ra,t8,-208
+	...

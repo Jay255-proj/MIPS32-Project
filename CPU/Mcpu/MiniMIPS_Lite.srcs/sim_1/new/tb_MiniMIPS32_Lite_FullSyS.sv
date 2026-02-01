@@ -25,13 +25,66 @@ module tb_MiniMIPS32_Lite_FullSyS();
     assign debug_wb_rf_wnum  = SoC.debug_wb_rf_wnum; 
     assign debug_wb_rf_wdata = SoC.debug_wb_rf_wdata;
     
+    // 指令和数据存储器内容（用于调试）
+    logic [31:0] inst;
+    logic [31:0] pc;
+    assign inst = SoC.inst;
+    assign pc   = SoC.iaddr;
+    
+    // 测试结束检测
+    logic [31:0] prev_pc = 32'h0;
+    integer cycle_count = 0;
+    integer same_pc_count = 0;
+    
+    // 打印trace信息
     always @(posedge cpu_clk) begin
-	   if(debug_wb_rf_wen && debug_wb_rf_wnum!=5'd0) begin
-           $display("--------------------------------------------------------------");
-           $display("[%t]ns",$time/1000);
-           $display("reference: PC = 0x%8h, wb_rf_wnum = 0x%2h, wb_rf_wdata = 0x%8h",
-                      debug_wb_pc, debug_wb_rf_wnum, debug_wb_rf_wdata);
-           $display("--------------------------------------------------------------");  
-	   end
-	end
+        if (cpu_rst_n) begin
+            cycle_count <= cycle_count + 1;
+            
+            // 检测程序是否卡住
+            if (pc == prev_pc) begin
+                same_pc_count <= same_pc_count + 1;
+                if (same_pc_count > 100) begin
+                    $display("--------------------------------------------------------------");
+                    $display("[%0t] Program stuck at PC = 0x%08h for %0d cycles", $time, pc, same_pc_count);
+                    $display("--------------------------------------------------------------");
+                    $finish;
+                end
+            end else begin
+                same_pc_count <= 0;
+            end
+            prev_pc <= pc;
+            
+            // 打印写回信息
+            if (debug_wb_rf_wen && debug_wb_rf_wnum != 5'd0) begin
+                $display("--------------------------------------------------------------");
+                $display("[Cycle %0d] [%0t ns]", cycle_count, $time/1000);
+                $display("PC = 0x%08h, wb_rf_wnum = $%0d (0x%02h), wb_rf_wdata = 0x%08h",
+                          debug_wb_pc, debug_wb_rf_wnum, debug_wb_rf_wnum, debug_wb_rf_wdata);
+                $display("--------------------------------------------------------------");  
+            end
+            
+            // 检测HIT_GOOD_TRAP (0x4a000000)
+            // 当指令为0x4a000000时，表示测试通过
+            if (inst == 32'h0000004a) begin  // 小端存储
+                $display("======================================");
+                $display("=== HIT_GOOD_TRAP - TEST PASSED! ===");
+                $display("=== Total cycles: %0d            ===", cycle_count);
+                $display("======================================");
+                #100;
+                $finish;
+            end
+        end
+    end
+    
+    // 超时保护
+    initial begin
+        #500000;  // 500us timeout
+        $display("--------------------------------------------------------------");
+        $display("TIMEOUT: Simulation exceeded time limit");
+        $display("Last PC = 0x%08h", pc);
+        $display("--------------------------------------------------------------");
+        $finish;
+    end
+    
 endmodule

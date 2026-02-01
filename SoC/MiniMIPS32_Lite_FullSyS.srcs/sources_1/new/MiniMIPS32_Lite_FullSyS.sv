@@ -1,206 +1,289 @@
-`timescale 1ns / 1ps
-
 module MiniMIPS32_Lite_FullSyS(
-    input clk,              // 时钟输入 50MHz（与top.v一致）
-    input locked,           // 时钟锁定信号
+    input clk,  // 50Mhz
+    input locked,
     
-    input                   rxd,                // 串口接收端
-    output logic            txd,                // 串口发送端
+    input                   rxd,                // 涓插彛鎺ユ敹绔?
+    output logic            txd,                // 涓插彛鍙戦?佺
     
-    input [31:0]            sw_1,               // 第一组拨码开关
-    input [31:0]            sw_2,               // 第二组拨码开关
-    output logic [31:0]     led,                // LED灯
-    output logic [3:0]      seg_cs,             // 7段数码管片选
-    output logic [7:0]      seg_data,           // 7段数码管段选
-    input [7:0]             btn                 // 按钮
-);
-    
-    // ===================== 复位信号生成 =====================
-    // 核心：locked低电平时系统复位，高电平时系统正常工作
-    logic sys_rst_n;
-    
-    // 同步复位生成，避免亚稳态
-    always_ff @(posedge clk) begin
-        sys_rst_n <= locked;
-    end
-    
-    // ===================== CPU核接口信号 =====================
-    logic [31:0] cpu_pc;
-    logic [31:0] cpu_inst;
-    logic [31:0] cpu_alu_result;
-    logic [31:0] cpu_mem_wdata;
-    logic [31:0] cpu_mem_rdata;
-    logic        cpu_mem_wen;
-    
-    // ===================== 存储器接口信号 =====================
-    logic [31:0] inst_rom_spo;
-    logic [13:0] inst_rom_a;
-    
-    logic [31:0] data_ram_spo;
-    logic [13:0] data_ram_a;
-    logic        data_ram_we;
-    logic [31:0] data_ram_d;
-    
-    // ===================== 总线仲裁逻辑 =====================
-    logic mem_access_inst_rom;
-    logic data_ram_sel;
-    
-    // 判断访存是否访问指令ROM空间
-    assign mem_access_inst_rom = (cpu_alu_result >= 32'h8000_0000 && 
-                                  cpu_alu_result <= 32'h8000_FFFF);
-    
-    // 指令ROM地址选择：访存优先
-    assign inst_rom_a = mem_access_inst_rom ? 
-                        cpu_alu_result[15:2] : 
-                        cpu_pc[15:2];
-    
-    // 指令输出
-    assign cpu_inst = inst_rom_spo;
-    
-    // ===================== 数据RAM访问逻辑 =====================
-    assign data_ram_sel = (cpu_alu_result >= 32'h8001_0000 && 
-                          cpu_alu_result <= 32'h8001_FFFF);
-    assign data_ram_a  = cpu_alu_result[15:2];
-    assign data_ram_d  = cpu_mem_wdata;
-    assign data_ram_we = data_ram_sel && cpu_mem_wen;
-    
-    // ===================== 外设地址译码 =====================
-    logic uart_data_sel, uart_status_sel, led_sel, seg_sel, switch_sel, btn_sel;
-    logic [3:0] seg_reg_idx;
-    
-    assign uart_data_sel   = (cpu_alu_result == 32'hBFD0_03F8);
-    assign uart_status_sel = (cpu_alu_result == 32'hBFD0_03FC);
-    assign led_sel         = (cpu_alu_result == 32'hBFD0_0400);
-    assign seg_sel         = (cpu_alu_result >= 32'hBFD0_0500 && 
-                             cpu_alu_result <= 32'hBFD0_0510);
-    assign seg_reg_idx     = cpu_alu_result[4:2];
-    assign switch_sel      = (cpu_alu_result == 32'hBFD0_0600);
-    assign btn_sel         = (cpu_alu_result == 32'hBFD0_0700);
-    
-    // ===================== 外设寄存器定义 =====================
-    logic [7:0]  uart_tx_data_reg;
-    logic        uart_tx_start;
-    logic        uart_tx_busy;
-    logic [7:0]  uart_rx_data;
-    logic        uart_rx_ready;
-    logic        uart_rx_clear;
-    logic [31:0] led_ctrl_reg;
-    logic [3:0]  seg_wdata[0:8];
-    logic [31:0] uart_status_reg;
-    
-    // ===================== 外设寄存器读写逻辑 =====================
-    // UART数据寄存器
-    always_ff @(posedge clk or negedge sys_rst_n) begin
-        if(~sys_rst_n) begin
-            uart_tx_data_reg <= 8'h00;
-            uart_tx_start <= 1'b0;
-        end else if(uart_data_sel && cpu_mem_wen) begin
-            uart_tx_data_reg <= cpu_mem_wdata[7:0];
-            uart_tx_start <= 1'b1;
-        end else begin
-            uart_tx_start <= 1'b0;
-        end
-    end
-    
-    // UART状态寄存器（只读）
-    assign uart_status_reg = {30'b0, uart_rx_ready, ~uart_tx_busy};
-    assign uart_rx_clear = uart_data_sel && !cpu_mem_wen;
-    
-    // LED控制寄存器
-    always_ff @(posedge clk or negedge sys_rst_n) begin
-        if(~sys_rst_n) begin
-            led_ctrl_reg <= 32'h00000000;
-        end else if(led_sel && cpu_mem_wen) begin
-            led_ctrl_reg <= cpu_mem_wdata;
-        end
-    end
-    assign led = led_ctrl_reg;
-    
-    // 数码管显示缓冲区
-    genvar i;
-    generate
-        for(i = 0; i < 9; i = i + 1) begin : seg_reg_gen
-            always_ff @(posedge clk or negedge sys_rst_n) begin
-                if(~sys_rst_n) begin
-                    seg_wdata[i] <= 4'h0;
-                end else if(seg_sel && (seg_reg_idx == i) && cpu_mem_wen) begin
-                    seg_wdata[i] <= cpu_mem_wdata[3:0];
-                end
-            end
-        end
-    endgenerate
-    
-    // ===================== 读数据多路选择器 =====================
-    always_comb begin
-        cpu_mem_rdata = 32'h00000000;
-        
-        case(1'b1)
-            uart_data_sel:   cpu_mem_rdata = {24'b0, uart_rx_data};
-            uart_status_sel: cpu_mem_rdata = uart_status_reg;
-            led_sel:         cpu_mem_rdata = led_ctrl_reg;
-            seg_sel:         cpu_mem_rdata = {28'b0, seg_wdata[seg_reg_idx]};
-            switch_sel:      cpu_mem_rdata = sw_1;
-            btn_sel:         cpu_mem_rdata = {24'b0, btn};
-            data_ram_sel:    cpu_mem_rdata = data_ram_spo;
-            mem_access_inst_rom && !cpu_mem_wen: 
-                             cpu_mem_rdata = inst_rom_spo;
-            default:         cpu_mem_rdata = 32'h00000000;
-        endcase
-    end
-    
-    // ===================== 模块实例化 =====================
-    // 指令存储器（注意：可能需要添加时钟端口）
-    inst_rom u_inst_rom (
-        .a(inst_rom_a),
-        .spo(inst_rom_spo)
-        // 如果ROM有时钟端口，添加：.clk(clk)
+    input [31:0]            sw_1,           // 绗竴缁勬嫧鐮佸紑鍏?
+    input [31:0]            sw_2,           // 绗簩缁勬嫧鐮佸紑鍏?
+    output logic [31:0]     led,            // led鐏?
+    output logic [3:0]      seg_cs,        // 7娈垫暟鐮佺閫夋嫨淇″彿
+    output logic [7:0]      seg_data,      // 7娈垫暟鐮佺鏁版嵁
+    input [7:0]             btn            // 鎸夐挳
     );
     
-    // 数据存储器
-    data_ram u_data_ram (
-        .a(data_ram_a),
-        .d(data_ram_d),
-        .clk(clk),          // 使用50MHz时钟
-        .we(data_ram_we),
-        .spo(data_ram_spo)
-    );
+    logic rst_n;
     
-    // CPU核
-    mips_cpu u_mips_cpu (
-        .clk(clk),          // 50MHz
-        .rst_n(sys_rst_n),  // 来自locked的同步复位
-        .pc(cpu_pc),
-        .inst(cpu_inst),
-        .alu_result(cpu_alu_result),
-        .mem_wdata(cpu_mem_wdata),
-        .mem_rdata(cpu_mem_rdata),
-        .mem_wen(cpu_mem_wen)
-    );
+    // 灏唋ocked淇″彿杞负鍚庣骇鐢佃矾鐨勫浣嶄俊鍙穜st_n
+    always_ff @(posedge clk or negedge locked) begin
+        if(~locked) rst_n = 1'b0; 
+        else        rst_n = 1'b1;
+    end
     
-    // 七段数码管驱动
-    x7seg u_x7seg (
+    // 鐢熸垚鏁扮爜绠￠?夋嫨淇″彿鍜屾暟鎹?
+    logic [3:0] seg_wdata[0:8];
+    x7seg seg_cs_data_gen0 (
         .clk(clk),
         .seg_wdata(seg_wdata),
         .seg_cs(seg_cs),
         .seg_data(seg_data)
     );
     
-    // UART接收模块（调整为50MHz时钟）
-    async_receiver #(.ClkFrequency(50_000_000), .Baud(9600)) u_uart_rx (
-        .clk(clk),
-        .RxD(rxd),
-        .RxD_data_ready(uart_rx_ready),
-        .RxD_clear(uart_rx_clear),
-        .RxD_data(uart_rx_data)
-    );
+    // 鎷ㄧ爜寮?鍏?1 -> LED
+    logic [31:0] sw_1_ff;
+    always_ff @(posedge clk or negedge rst_n) begin
+        if(~rst_n) sw_1_ff <= 0;
+        else sw_1_ff <= sw_1;
+    end
     
-    // UART发送模块（调整为50MHz时钟）
-    async_transmitter #(.ClkFrequency(50_000_000), .Baud(9600)) u_uart_tx (
-        .clk(clk),
-        .TxD(txd),
-        .TxD_busy(uart_tx_busy),
-        .TxD_start(uart_tx_start),
-        .TxD_data(uart_tx_data_reg)
-    );
+    // DEBUG: LED shows internal status
+    // led[0]: RAM Access
+    // led[1]: UART Status Access
+    // led[2]: UART Data Access
+    // led[31:3]: Switch inputs
     
+    // logic [2:0] debug_leds;
+    // always_ff @(posedge clk or negedge rst_n) begin
+    //     if(~rst_n) debug_leds <= 0;
+    //     else begin
+    //         if (cpu_dce && is_ram_addr) debug_leds[0] <= ~debug_leds[0]; // Toggle on RAM access
+    //         if (cpu_dce && is_uart_stat) debug_leds[1] <= ~debug_leds[1]; // Toggle on UART Stat
+    //         if (cpu_dce && is_uart_data) debug_leds[2] <= ~debug_leds[2]; // Toggle on UART Data
+    //     end
+    // end
+    
+    // assign led = {sw_1_ff[31:3], debug_leds};
+
+    // Modified for Task 2: CPU Controlled LEDs and Readable Switches
+    logic [31:0] led_reg;
+    assign led = led_reg;
+
+    // 鎷ㄧ爜寮?鍏?2 -> 鏁扮爜绠? 2-6
+    logic [31:0] sw_2_ff;
+    always_ff @(posedge clk or negedge rst_n) begin
+        if(~rst_n) sw_2_ff <= 0;
+        else sw_2_ff <= sw_2;
+    end
+    assign seg_wdata[2] = sw_2_ff[3:0];
+    assign seg_wdata[3] = sw_2_ff[7:4];
+    assign seg_wdata[4] = sw_2_ff[11:8];
+    assign seg_wdata[5] = sw_2_ff[15:12];
+    assign seg_wdata[6] = sw_2_ff[19:16];
+    
+    // 鎸夐挳 -> 鏁扮爜绠? 7-8
+    logic [7:0] btn_ff;
+    always_ff @(posedge clk or negedge rst_n) begin
+        if(~rst_n) btn_ff <= 0;
+        else btn_ff <= btn;
+    end
+    assign seg_wdata[7] = btn_ff[3:0];
+    assign seg_wdata[8] = btn_ff[7:4];
+
+    // ===============================================
+    // UART Modules
+    // ===============================================
+    logic [7:0] ext_uart_rx;
+    logic [7:0] ext_uart_tx;
+    logic ext_uart_ready, ext_uart_clear, ext_uart_busy;
+    logic ext_uart_start, ext_uart_avai;
+    logic [7:0] ext_uart_buffer;
+
+    async_receiver #(.ClkFrequency(50000000),.Baud(9600)) 
+    ext_uart_r(
+        .clk(clk),                       
+        .RxD(rxd),                           
+        .RxD_data_ready(ext_uart_ready),  
+        .RxD_clear(ext_uart_clear),       
+        .RxD_data(ext_uart_rx)             
+    );
+
+    
+    assign ext_uart_clear = ext_uart_ready; // 鑷姩娓呴櫎Receiver鍐呴儴鐘舵?侊紝鏁版嵁鏆傚瓨鍒癳xt_uart_buffer
+
+    // CPU Read Strobe (defined later)
+    logic uart_read_strb; 
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ext_uart_buffer <= 8'b0;
+            ext_uart_avai <= 1'b0;
+        end else begin
+            if(ext_uart_ready) begin
+                ext_uart_buffer <= ext_uart_rx;
+                ext_uart_avai <= 1'b1;         // Data available
+            end else if(uart_read_strb) begin
+                ext_uart_avai <= 1'b0;         // CPU read, clear available
+            end
+        end
+    end
+
+    async_transmitter #(.ClkFrequency(50000000),.Baud(9600)) 
+    ext_uart_t(
+        .clk(clk),                  
+        .TxD(txd),                      
+        .TxD_busy(ext_uart_busy),       
+        .TxD_start(ext_uart_start),    
+        .TxD_data(ext_uart_tx)        
+    );
+
+    // debug display UART buffer to segments 0-1
+    assign seg_wdata[0] = ext_uart_buffer[3:0];
+    assign seg_wdata[1] = ext_uart_buffer[7:4];
+
+    // ===============================================
+    // CPU Instantiation and Bus Interconnect
+    // ===============================================
+
+    // CPU Interfaces
+    wire [31:0] cpu_iaddr;
+    wire [31:0] cpu_inst;
+    wire        cpu_dce; 
+    wire        cpu_dwe;
+    wire [31:0] cpu_daddr;
+    wire [31:0] cpu_dwdata;
+    wire [3:0]  cpu_dsel;
+    logic [31:0] cpu_drdata;
+    
+//    // Debug signals (Ignored for synthesis)
+//    wire [31:0] debug_wb_pc; 
+//    wire        debug_wb_rf_wen;
+//    wire [4:0]  debug_wb_rf_wnum;
+//    wire [31:0] debug_wb_rf_wdata;
+
+    MiniMIPS32_Lite cpu(
+        .cpu_clk_50M(clk),
+        .cpu_rst_n(rst_n),
+        .iaddr(cpu_iaddr),
+        .inst(cpu_inst),
+        .dce(cpu_dce),
+        .dwe(cpu_dwe),
+        .daddr(cpu_daddr),
+        .din(cpu_dwdata),
+        .dsel(cpu_dsel),
+        .dout(cpu_drdata)
+//        .debug_wb_pc(debug_wb_pc),
+//        .debug_wb_rf_wen(debug_wb_rf_wen),
+//        .debug_wb_rf_wnum(debug_wb_rf_wnum),
+//        .debug_wb_rf_wdata(debug_wb_rf_wdata)
+    );
+
+    // ===============================================
+    // Instruction Memory (ROM)
+    // ===============================================
+    // CPU executes from 0x80000000 (PC_INIT). 
+    // Map 0x8000xxxx to inst_rom (offset 0).
+    // Word address: cpu_iaddr[15:2]
+    
+    inst_rom inst_mem(
+        .a(cpu_iaddr[15:2]),
+        .spo(cpu_inst)
+    );
+
+    // ===============================================
+    // Instruction Memory Mirror (Address B)
+    // ===============================================
+    // Hack: Instantiate a second copy of inst_rom to allow Data Stage access 
+    // to the Text Segment (e.g. reading strings).
+    // This simulates a Dual Port ROM.
+    
+    wire [31:0] rom_dout;
+    wire is_rom_addr = (cpu_daddr[31:16] == 16'h8000);
+
+    inst_rom inst_mem_data(
+        .a(cpu_daddr[15:2]),
+        .spo(rom_dout)
+    );
+
+    // ===============================================
+    // Data Memory (RAM)
+    // ===============================================
+    // RAM mapped to 0x80010000 in benchtest.
+    // We can map 0x8001xxxx to data_ram.
+    // Or we can map all 0x8000xxxx - 0x8003xxxx to RAM/ROM depending on range.
+    
+    wire is_ram_addr = (cpu_daddr[31:16] == 16'h8001); // 64KB RAM segment
+    wire [31:0] ram_dout_raw;
+    // Swap Read Data from RAM (BE File -> LE CPU)
+    wire [31:0] ram_dout = {ram_dout_raw[7:0], ram_dout_raw[15:8], ram_dout_raw[23:16], ram_dout_raw[31:24]};
+    // Swap Write Data to RAM (LE CPU -> BE File)
+    wire [31:0] ram_din  = {cpu_dwdata[7:0], cpu_dwdata[15:8], cpu_dwdata[23:16], cpu_dwdata[31:24]};
+    
+    data_ram data_mem(
+        .a(cpu_daddr[15:2]),     // 16K depth
+        .d(ram_din),             // Swapped Data In
+        .clk(clk),
+        .we(cpu_dwe && is_ram_addr),   // Write enable only if address matches
+        .spo(ram_dout_raw)       // Raw Data Out
+    );
+
+    // ===============================================
+    // UART Memory Map Logic
+    // ===============================================
+    // 0xBFD003F8: Data (Read/Write)
+    // 0xBFD003FC: Status (Read)
+    // 0xBFD00400: LEDs (Write)
+    // 0xBFD00404: Switches (Read)
+    
+    wire is_uart_base  = (cpu_daddr[31:16] == 16'hBFD0);
+    wire is_uart_data  = is_uart_base && (cpu_daddr[15:0] == 16'h03F8);
+    wire is_uart_stat  = is_uart_base && (cpu_daddr[15:0] == 16'h03FC);
+    wire is_led_addr   = is_uart_base && (cpu_daddr[15:0] == 16'h0400);
+    wire is_switch_addr= is_uart_base && (cpu_daddr[15:0] == 16'h0404);
+    
+    // Status Register
+    // Bit 1: Rx Ready (buffer has data)
+    // Bit 0: Tx Ready (transmitter not busy)
+    // Status Register
+    // Bit 1: Rx Ready (buffer has data)
+    // Bit 0: Tx Ready (transmitter not busy)
+    // Bus is Standard Little Endian. LSB [7:0] is Address 00.
+    wire [31:0] uart_status_bm = {24'b0, 6'b0, ext_uart_avai, ~ext_uart_busy}; 
+    wire [31:0] uart_rdata_bm  = {24'b0, ext_uart_buffer};
+
+    // UART Read Strobe (to clear Rx Buffer)
+    // Valid when: Address match Data Reg AND Memory Enable AND Write Enable=0
+    assign uart_read_strb = is_uart_data && cpu_dce && ~cpu_dwe;
+
+    // CPU Read Data Mux
+    always_comb begin
+        if (is_ram_addr) 
+            cpu_drdata = ram_dout;
+        else if (is_rom_addr)
+            cpu_drdata = rom_dout;
+        else if (is_uart_stat)
+            cpu_drdata = uart_status_bm;
+        else if (is_uart_data)
+            cpu_drdata = uart_rdata_bm;
+        else if (is_switch_addr)
+            cpu_drdata = sw_1_ff;      // Read switches 1
+        else
+            cpu_drdata = 32'b0;
+    end
+
+    // UART Write Logic
+    // Driven by CPU Write to Data Register
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ext_uart_start <= 1'b0;
+            ext_uart_tx <= 8'b0;
+            led_reg <= 32'b0;
+        end else begin
+            if (cpu_dwe && cpu_dce && is_uart_data) begin
+                ext_uart_tx <= cpu_dwdata[7:0]; // Standard LE: Data in LSB
+                ext_uart_start <= 1'b1;
+            end else begin
+                // Turn off start pulse after 1 cycle (assuming CPU holds signals, but we only need pulse)
+                // Actually start should be a pulse. dce/dwe valid for at least 1 cycle.
+                // If ext_uart_start is high, next cycle go low.
+                ext_uart_start <= 1'b0; 
+            end
+            
+            // LED Write Logic
+            if (cpu_dwe && cpu_dce && is_led_addr) begin
+                led_reg <= cpu_dwdata;
+            end
+        end
+    end
+
 endmodule

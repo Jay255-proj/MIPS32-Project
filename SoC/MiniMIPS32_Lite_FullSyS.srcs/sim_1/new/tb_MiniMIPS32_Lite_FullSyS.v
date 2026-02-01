@@ -1,142 +1,161 @@
 `timescale 1ns / 1ps
 
 module tb_MiniMIPS32_Lite_FullSyS();
-    
-    // 时钟和复位信号
+
     reg clk;
-    reg locked;
-    reg sys_rst_n;
+    reg locked; // Active High locked, which becomes rst_n inside
+    reg rxd;
+    wire txd;
     
-    // 实例化顶层模块
-    MiniMIPS32_Lite_FullSyS uut (
+    // Switch/LED
+    reg [31:0] sw_1;
+    reg [31:0] sw_2;
+    wire [31:0] led;
+    wire [3:0] seg_cs;
+    wire [7:0] seg_data;
+    reg [7:0] btn;
+
+    MiniMIPS32_Lite_FullSyS uut(
         .clk(clk),
         .locked(locked),
-        .rxd(1'b1),          // 初始为高电平（UART空闲）
-        .txd(),              // 监控此输出
-        .sw_1(32'h0),
-        .sw_2(32'h0),
-        .led(),
-        .seg_cs(),
-        .seg_data(),
-        .btn(8'h0)
+        .rxd(rxd),
+        .txd(txd),
+        .sw_1(sw_1),
+        .sw_2(sw_2),
+        .led(led),
+        .seg_cs(seg_cs),
+        .seg_data(seg_data),
+        .btn(btn)
     );
-    
-    // 时钟生成：50MHz，周期20ns
+
     initial begin
         clk = 0;
-        forever #10 clk = ~clk;  // 50MHz
+        forever #10 clk = ~clk; // 50MHz, Period 20ns
     end
-    
-//     UART接收监控（用于解码txd信号）
-    reg [7:0] uart_rx_byte;
-    integer uart_bit_count;
-    reg uart_receiving;
-    
-    // 监控txd引脚，解码UART信号（9600波特率，1位≈104167ns@50MHz）
-    always @(negedge uut.txd) begin  // 检测起始位
-        if (!uart_receiving) begin
-            uart_receiving = 1;
-            uart_bit_count = 0;
-            #52083;  // 等待到第一位数据中间
-            for (integer i = 0; i < 8; i = i+1) begin
-                #104167;  // 等待1个位时间
-                uart_rx_byte[i] = uut.txd;
+
+    // UART Baud Rate: 9600
+    // Period = 10^9 / 9600 = 104166.66 ns
+    parameter BAUD_PERIOD = 104167; // Rounded up slightly
+
+    task uart_send_byte;
+        input [7:0] data;
+        integer i;
+        begin
+            rxd = 0; // Start bit
+            #(BAUD_PERIOD);
+            for (i=0; i<8; i=i+1) begin
+                rxd = data[i];
+                #(BAUD_PERIOD);
             end
-            #104167;  // 停止位
-            uart_receiving = 0;
-            
-            // 打印接收到的ASCII字符
-            $write("%c", uart_rx_byte);
-            $fflush();
+            rxd = 1; // Stop bit
+            #(BAUD_PERIOD);
+            #(BAUD_PERIOD); // Margin
         end
-    end
-    
-    reg [31:0] last_pc;
-    reg [31:0] last_inst;
-    
-    always @(posedge clk) begin
-        // 监控PC和指令
-        last_pc <= uut.cpu_pc;
-        last_inst <= uut.cpu_inst;
-        
-        // 当inst_rom地址越界时打印详细信息
-        if (uut.inst_rom_a > 14'd16383) begin
-            $display("========== 地址越界警告 ==========");
-            $display("时间: %t ns", $time);
-            $display("PC地址: 0x%h", last_pc);
-            $display("当前指令: 0x%h", last_inst);
-            $display("访存地址: 0x%h", uut.cpu_alu_result);
-            $display("转换后的inst_rom_a: 0x%h (%0d)", uut.inst_rom_a, uut.inst_rom_a);
-            $display("最大允许地址: 0x3FFF (%0d)", 14'd16383);
-            $display("=================================");
-        end
-    
-    // 监控数据RAM地址越界
-    if (uut.data_ram_a > 14'd16383) begin
-        $display("数据RAM地址越界: 0x%h", uut.data_ram_a);
-    end
-end
+    endtask
 
-// 1. 程序执行流监控
-integer instruction_count = 0;
-
-always @(posedge clk) begin
-    if (uut.sys_rst_n) begin  // 复位已释放
-        // 监控PC变化
-        if (uut.cpu_pc != last_pc) begin
-            instruction_count <= instruction_count + 1;
-            last_pc <= uut.cpu_pc;
-            
-            // 每1000条指令打印一次进度
-            if (instruction_count % 100 == 0) begin
-                $display("已执行 %0d 条指令，当前PC: 0x%h", 
-                         instruction_count, uut.cpu_pc);
+    // -------------------------------------------------------------------------
+    // UART Receiver Monitor (Simulates a PC terminal receiving data from FPGA)
+    // -------------------------------------------------------------------------
+    reg [7:0] received_char;
+    
+    task wait_next_byte;
+        output [7:0] dout;
+        integer i;
+        begin
+            @(negedge txd); // Detect Start Bit (Falling Edge)
+            #(BAUD_PERIOD/2); // Move to center of Start Bit
+            if (txd != 0) begin
+                $display("Warning: Glitch on txd detected");
+                disable wait_next_byte; // Abort if false start
             end
+            
+            #(BAUD_PERIOD); // Move to center of Bit 0
+            
+            for (i=0; i<8; i=i+1) begin
+                dout[i] = txd;
+                #(BAUD_PERIOD);
+            end
+            
+            // Stop bit check (optional)
+            // #(BAUD_PERIOD); 
         end
-        
-        // 监控特定关键指令执行
-        if (uut.cpu_inst == 32'h0000000c) begin  // syscall指令
-            $display("检测到syscall指令 @ %t ns, PC=0x%h", 
-                     $time, uut.cpu_pc);
-        end
-    end
-end
+    endtask
 
-// 2. 监控存储器写入（验证数据通路）
-always @(posedge clk) begin
-    if (uut.data_ram_we) begin
-        $display("数据RAM写入 @ %t ns: 地址=0x%h, 数据=0x%h", 
-                 $time, {16'h8001, uut.data_ram_a, 2'b00}, 
-                 uut.data_ram_d);
-    end
-end
-   
-    
-    // 主测试过程
     initial begin
-        // 初始化
+        forever begin
+            wait_next_byte(received_char);
+            $write("%c", received_char); // Print char to Tcl Console immediately
+        end
+    end
+
+    // -------------------------------------------------------------------------
+    // Main Test Stimulus
+    // -------------------------------------------------------------------------
+    initial begin
+        $display("============================================================");
+        $display("TEST START");
+        $display("============================================================");
+    
         locked = 0;
-        sys_rst_n = 0;
+        rxd = 1; // Idle high
+        sw_1 = 0;
+        sw_2 = 0;
+        btn = 0;
         
-        // 生成波形文件
-        $dumpfile("wave.vcd");
-        $dumpvars(0, tb_MiniMIPS32_Lite_FullSyS);
+        #200;
+        locked = 1; // Release Reset
+        $display("[Time: %t] Reset Released", $time);
         
-        // 等待100ns后释放复位
-        #100;
-        locked = 1;
-        sys_rst_n = 1;
+        #2000; 
+
+        // Check if CPU is fetching NOPs (0x00000000)
+        // Accessing internal signals via hierarchical reference
+//        if (uut.cpu_inst === 32'h00000000) begin
+//            $display("\ntb_error: CPU is fetching 0x00000000 (NOP).");
+//            $display("          Instruction ROM is likely EMPTY.");
+//            $display("          Please LOAD inst_rom.coe in Vivado IP Settings!");
+//            $stop;
+//        end else begin
+//            $display("\ntb_info: CPU is fetching non-zero instruction: %h. Good!", uut.cpu_inst);
+//        end
+
+        // Wait enough time for Fib Output
+//        $display("Waiting for Fibonacci output...");
+            $display("Waiting for Bubblesort output...");
+        #100000000; 
         
-        $display("========== 测试开始 ==========");
-        $display("时间：%t ns", $time);
+//        $display("\n[Time: %t] Sending 'T' to start Random Test...", $time);
+        uart_send_byte(8'h54); // 'T'
         
-        // 等待足够长时间让程序运行（根据benchtest.S估算）
-        // 注意：实际时间取决于CPU性能，可能需要调整
-        #500000000;  // 50ms仿真时间
+            $display("\n[Time: %t] Sending 's' to start Sorting...", $time);
+            uart_send_byte(8'h73); // 's'
         
-        $display("\n========== 测试结束 ==========");
-        $display("总仿真时间：%t ns", $time);
-        $finish;
+        $display("Waiting for Sorting output...");
+        #10000000;
+        
+            $display("\n[Time: %t] Sending 'R' to start Sorting...", $time);
+            uart_send_byte(8'h52); // 'R'
+        #10000000;
+        
+        $display("\n============================================================");
+        $display("TEST FINISHED. Please check console output for 'All PASS!'");
+        $display("============================================================");
+        $stop;
+    end
+    
+    // -------------------------------------------------------------------------
+    // Debug Trace (Prints PC and Inst every cycle)
+    // -------------------------------------------------------------------------
+    
+    integer cycle_cnt = 0;
+    always @(posedge clk) begin
+        if (locked) begin
+            cycle_cnt = cycle_cnt + 1;
+            // Print trace every 100k cycles to show liveness
+            if (cycle_cnt % 100000 == 0) begin
+               $display("[Cycle %0d] PC: %h Inst: %h", cycle_cnt, uut.cpu_iaddr, uut.cpu_inst);
+            end
+        end
     end
     
 endmodule

@@ -2,12 +2,12 @@
 # Vivado v2018.3 (64-bit)
 # SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
 # IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
-# Start of session at: Thu Jan 29 19:54:06 2026
-# Process ID: 36148
-# Current directory: D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1
+# Start of session at: Fri Jan 30 19:58:56 2026
+# Process ID: 31272
+# Current directory: D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1
 # Command line: vivado.exe -log inst_rom.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source inst_rom.tcl
-# Log file: D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/inst_rom.vds
-# Journal file: D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1\vivado.jou
+# Log file: D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/inst_rom.vds
+# Journal file: D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1\vivado.jou
 #-----------------------------------------------------------
 source inst_rom.tcl -notrace
 Command: synth_design -top inst_rom -part xc7z020clg400-1 -mode out_of_context
@@ -15,11 +15,11 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 31372 
+INFO: Helper process launched with PID 42776 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 388.699 ; gain = 99.930
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 390.844 ; gain = 101.844
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-638] synthesizing module 'inst_rom' [d:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/synth/inst_rom.vhd:66]
+INFO: [Synth 8-638] synthesizing module 'inst_rom' [d:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/synth/inst_rom.vhd:66]
 	Parameter C_FAMILY bound to: zynq - type: string 
 	Parameter C_ADDR_WIDTH bound to: 14 - type: integer 
 	Parameter C_DEFAULT_DATA bound to: 0 - type: string 
@@ -52,8 +52,8 @@ INFO: [Synth 8-638] synthesizing module 'inst_rom' [d:/DevelopPrograms/mips32-pr
 	Parameter C_SYNC_ENABLE bound to: 1 - type: integer 
 	Parameter C_WIDTH bound to: 32 - type: integer 
 	Parameter C_PARSER_TYPE bound to: 1 - type: integer 
-INFO: [Synth 8-3491] module 'dist_mem_gen_v8_0_12' declared at 'd:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/hdl/dist_mem_gen_v8_0_vhsyn_rfs.vhd:3237' bound to instance 'U0' of component 'dist_mem_gen_v8_0_12' [d:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/synth/inst_rom.vhd:132]
-INFO: [Synth 8-256] done synthesizing module 'inst_rom' (4#1) [d:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/synth/inst_rom.vhd:66]
+INFO: [Synth 8-3491] module 'dist_mem_gen_v8_0_12' declared at 'd:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/hdl/dist_mem_gen_v8_0_vhsyn_rfs.vhd:3237' bound to instance 'U0' of component 'dist_mem_gen_v8_0_12' [d:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/synth/inst_rom.vhd:132]
+INFO: [Synth 8-256] done synthesizing module 'inst_rom' (4#1) [d:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/synth/inst_rom.vhd:66]
 WARNING: [Synth 8-3331] design rom has unconnected port qspo[31]
 WARNING: [Synth 8-3331] design rom has unconnected port qspo[30]
 WARNING: [Synth 8-3331] design rom has unconnected port qspo[29]
@@ -156,7 +156,7 @@ WARNING: [Synth 8-3331] design dist_mem_gen_v8_0_12_synth has unconnected port q
 WARNING: [Synth 8-3331] design dist_mem_gen_v8_0_12_synth has unconnected port qdpo[0]
 INFO: [Common 17-14] Message 'Synth 8-3331' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:05:42 ; elapsed = 00:05:52 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished RTL Elaboration : Time (s): cpu = 00:04:42 ; elapsed = 00:04:46 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -169,47 +169,47 @@ Report Check Netlist:
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:05:42 ; elapsed = 00:05:52 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished Handling Custom Attributes : Time (s): cpu = 00:04:42 ; elapsed = 00:04:46 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:05:42 ; elapsed = 00:05:52 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:04:42 ; elapsed = 00:04:46 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7z020clg400-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [d:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/inst_rom_ooc.xdc] for cell 'U0'
-Finished Parsing XDC File [d:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/inst_rom_ooc.xdc] for cell 'U0'
-Parsing XDC File [D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/dont_touch.xdc]
-Finished Parsing XDC File [D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/dont_touch.xdc]
+Parsing XDC File [d:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/inst_rom_ooc.xdc] for cell 'U0'
+Finished Parsing XDC File [d:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.srcs/sources_1/ip/inst_rom/inst_rom_ooc.xdc] for cell 'U0'
+Parsing XDC File [D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 972.004 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 968.562 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 972.004 ; gain = 0.000
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 972.004 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 968.562 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 968.562 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:05:51 ; elapsed = 00:06:03 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished Constraint Validation : Time (s): cpu = 00:04:48 ; elapsed = 00:04:53 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:05:51 ; elapsed = 00:06:03 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished Loading Part and Timing Information : Time (s): cpu = 00:04:48 ; elapsed = 00:04:53 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
-Applied set_property DONT_TOUCH = true for U0. (constraint file  D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/dont_touch.xdc, line 9).
+Applied set_property DONT_TOUCH = true for U0. (constraint file  D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/dont_touch.xdc, line 9).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:05:51 ; elapsed = 00:06:03 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:04:48 ; elapsed = 00:04:53 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:06:22 ; elapsed = 00:06:35 . Memory (MB): peak = 972.004 ; gain = 683.234
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:05:11 ; elapsed = 00:05:17 . Memory (MB): peak = 968.562 ; gain = 679.562
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -245,7 +245,7 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 Warning: Parallel synthesis criteria is not met 
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:06:48 ; elapsed = 00:07:01 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:05:38 ; elapsed = 00:05:43 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP and Shift Register Reporting
@@ -272,13 +272,13 @@ Report RTL Partitions:
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:06:53 ; elapsed = 00:07:06 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:05:42 ; elapsed = 00:05:48 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:06:53 ; elapsed = 00:07:06 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Timing Optimization : Time (s): cpu = 00:05:42 ; elapsed = 00:05:48 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -290,7 +290,7 @@ Report RTL Partitions:
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:06:53 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Technology Mapping : Time (s): cpu = 00:05:43 ; elapsed = 00:05:48 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -314,7 +314,7 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished IO Insertion : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -327,7 +327,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Renaming Generated Instances : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -339,25 +339,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Renaming Generated Ports : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Handling Custom Attributes : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Renaming Generated Nets : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -392,34 +392,34 @@ Report Instance Areas:
 |4     |      \gen_rom.rom_inst           |rom                        |  1223|
 +------+----------------------------------+---------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Finished Writing Synthesis Report : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 156 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:05 ; elapsed = 00:06:59 . Memory (MB): peak = 1030.664 ; gain = 741.895
-Synthesis Optimization Complete : Time (s): cpu = 00:06:54 ; elapsed = 00:07:07 . Memory (MB): peak = 1030.664 ; gain = 741.895
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:57 ; elapsed = 00:05:44 . Memory (MB): peak = 1034.629 ; gain = 745.629
+Synthesis Optimization Complete : Time (s): cpu = 00:05:43 ; elapsed = 00:05:49 . Memory (MB): peak = 1034.629 ; gain = 745.629
 INFO: [Project 1-571] Translating synthesized netlist
 INFO: [Netlist 29-17] Analyzing 158 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 WARNING: [Netlist 29-101] Netlist 'inst_rom' is not ideal for floorplanning, since the cellview 'rom' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1030.664 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1034.629 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 INFO: [Common 17-83] Releasing license: Synthesis
 15 Infos, 101 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:06:55 ; elapsed = 00:07:09 . Memory (MB): peak = 1030.664 ; gain = 749.020
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1030.664 ; gain = 0.000
+synth_design: Time (s): cpu = 00:05:45 ; elapsed = 00:05:51 . Memory (MB): peak = 1034.629 ; gain = 751.445
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1034.629 ; gain = 0.000
 WARNING: [Constraints 18-5210] No constraints selected for write.
 Resolution: This message can indicate that there are no constraints for the design, or it can indicate that the used_in flags are set such that the constraints are ignored. This later case is used when running synth_design to not write synthesis constraints to the resulting checkpoint. Instead, project constraints are read when the synthesized design is opened.
-INFO: [Common 17-1381] The checkpoint 'D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/inst_rom.dcp' has been generated.
+INFO: [Common 17-1381] The checkpoint 'D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/inst_rom.dcp' has been generated.
 INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP inst_rom, cache-ID = 502d1f1af76dc9eb
 INFO: [Coretcl 2-1174] Renamed 3 cell refs.
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1030.664 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1034.629 ; gain = 0.000
 WARNING: [Constraints 18-5210] No constraints selected for write.
 Resolution: This message can indicate that there are no constraints for the design, or it can indicate that the used_in flags are set such that the constraints are ignored. This later case is used when running synth_design to not write synthesis constraints to the resulting checkpoint. Instead, project constraints are read when the synthesized design is opened.
-INFO: [Common 17-1381] The checkpoint 'D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/inst_rom.dcp' has been generated.
+INFO: [Common 17-1381] The checkpoint 'D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/inst_rom_synth_1/inst_rom.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file inst_rom_utilization_synth.rpt -pb inst_rom_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Jan 29 20:01:18 2026...
+INFO: [Common 17-206] Exiting Vivado at Fri Jan 30 20:04:50 2026...

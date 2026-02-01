@@ -2,38 +2,62 @@
 
 module id_stage(
     
-    // ´ÓÈ¡Ö¸½×¶Î»ñµÃµÄPCÖµ
+    // ï¿½ï¿½È¡Ö¸ï¿½×¶Î»ï¿½Ãµï¿½PCÖµ
     input  wire [`INST_ADDR_BUS]    id_pc_i,
-    input  wire [`INST_ADDR_BUS]    id_debug_wb_pc,  // ¹©µ÷ÊÔÊ¹ÓÃµÄPCÖµ£¬ÉÏ°å²âÊÔÊ±Îñ±ØÉ¾³ı¸ÃĞÅºÅ
+    input  wire [`INST_ADDR_BUS]    id_debug_wb_pc,  // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãµï¿½PCÖµï¿½ï¿½ï¿½Ï°ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½É¾ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½
 
-    // ´ÓÖ¸Áî´æ´¢Æ÷¶Á³öµÄÖ¸Áî×Ö
+    // ï¿½ï¿½Ö¸ï¿½ï¿½æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½ï¿½
     input  wire [`INST_BUS     ]    id_inst_i,
 
-    // ´ÓÍ¨ÓÃ¼Ä´æÆ÷¶Ñ¶Á³öµÄÊı¾İ 
+    // ï¿½ï¿½Í¨ï¿½Ã¼Ä´ï¿½ï¿½ï¿½ï¿½Ñ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 
     input  wire [`REG_BUS      ]    rd1,
     input  wire [`REG_BUS      ]    rd2,
+    
+    // ï¿½ï¿½ï¿½ï¿½Ç°ï¿½Æ£ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ğ½×¶Îµï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    input  wire                     exe2id_wreg,     // EXEï¿½×¶ï¿½Ğ´Ê¹ï¿½ï¿½
+    input  wire [`REG_ADDR_BUS ]    exe2id_wa,       // EXEï¿½×¶ï¿½Ğ´ï¿½ï¿½Ö·
+    input  wire [`REG_BUS      ]    exe2id_wd,       // EXEï¿½×¶ï¿½Ğ´ï¿½ï¿½ï¿½ï¿½
+    
+    // ï¿½ï¿½ï¿½ï¿½Ç°ï¿½Æ£ï¿½ï¿½ï¿½ï¿½Ô·Ã´ï¿½×¶Îµï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    input  wire                     mem2id_wreg,     // MEMï¿½×¶ï¿½Ğ´Ê¹ï¿½ï¿½
+    input  wire [`REG_ADDR_BUS ]    mem2id_wa,       // MEMï¿½×¶ï¿½Ğ´ï¿½ï¿½Ö·
+    input  wire [`REG_BUS      ]    mem2id_wd,       // MEMï¿½×¶ï¿½Ğ´ï¿½ï¿½ï¿½ï¿½
+    
+    // load-useÃ°ï¿½Õ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
+    input  wire [`ALUOP_BUS    ]    exe_aluop,       // EXEï¿½×¶Îµï¿½aluopï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¶ï¿½ï¿½Ç·ï¿½ÎªloadÖ¸ï¿½î£©
       
-    // ËÍÖÁÖ´ĞĞ½×¶ÎµÄÒëÂëĞÅÏ¢
+    // ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ğ½×¶Îµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢
     output wire [`ALUTYPE_BUS  ]    id_alutype_o,
     output wire [`ALUOP_BUS    ]    id_aluop_o,
     output wire [`REG_ADDR_BUS ]    id_wa_o,
     output wire                     id_wreg_o,
+    output wire                     id_mreg_o,       // ï¿½Ç·ï¿½ï¿½ï¿½Òªï¿½Ó´æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İµï¿½ï¿½Ä´ï¿½ï¿½ï¿½
 
-    // ËÍÖÁÖ´ĞĞ½×¶ÎµÄÔ´²Ù×÷Êı1¡¢Ô´²Ù×÷Êı2
+    // ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ğ½×¶Îµï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2
     output wire [`REG_BUS      ]    id_src1_o,
     output wire [`REG_BUS      ]    id_src2_o,
+    
+    // ï¿½ï¿½ï¿½ï¿½MEMï¿½×¶Îµï¿½storeï¿½ï¿½ï¿½İ£ï¿½rtï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½
+    output wire [`REG_BUS      ]    id_din_o,
       
-    // ËÍÖÁ¶ÁÍ¨ÓÃ¼Ä´æÆ÷¶Ñ¶Ë¿ÚµØÖ·
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¨ï¿½Ã¼Ä´ï¿½ï¿½ï¿½ï¿½Ñ¶Ë¿Úµï¿½Ö·
     output wire [`REG_ADDR_BUS ]    ra1,
     output wire [`REG_ADDR_BUS ]    ra2,
     
-    output       [`INST_ADDR_BUS] 	debug_wb_pc  // ¹©µ÷ÊÔÊ¹ÓÃµÄPCÖµ£¬ÉÏ°å²âÊÔÊ±Îñ±ØÉ¾³ı¸ÃĞÅºÅ
+    // ï¿½ï¿½Ö§ï¿½ï¿½×ªï¿½Åºï¿½
+    output wire                     branch_flag_o,   // ï¿½ï¿½Ö§ï¿½ï¿½×ªï¿½ï¿½Ö¾
+    output wire [`INST_ADDR_BUS]    branch_addr_o,   // ï¿½ï¿½Ö§ï¿½ï¿½×ªÄ¿ï¿½ï¿½ï¿½Ö·
+    
+    // load-useï¿½ï¿½Í£ï¿½ï¿½ï¿½ï¿½
+    output wire                     stallreq,
+    
+    output       [`INST_ADDR_BUS] 	debug_wb_pc  // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ãµï¿½PCÖµï¿½ï¿½ï¿½Ï°ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½É¾ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½
     );
     
-    // ¸ù¾İĞ¡¶ËÄ£Ê½×éÖ¯Ö¸Áî×Ö
+    // ï¿½ï¿½ï¿½ï¿½Ğ¡ï¿½ï¿½Ä£Ê½ï¿½ï¿½Ö¯Ö¸ï¿½ï¿½ï¿½ï¿½
     wire [`INST_BUS] id_inst = {id_inst_i[7:0], id_inst_i[15:8], id_inst_i[23:16], id_inst_i[31:24]};
 
-    // ÌáÈ¡Ö¸Áî×ÖÖĞ¸÷¸ö×Ö¶ÎµÄĞÅÏ¢
+    // ï¿½ï¿½È¡Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½Ğ¸ï¿½ï¿½ï¿½ï¿½Ö¶Îµï¿½ï¿½ï¿½Ï¢
     wire [5 :0] op   = id_inst[31:26];
     wire [5 :0] func = id_inst[5 : 0];
     wire [4 :0] rd   = id_inst[15:11];
@@ -42,44 +66,208 @@ module id_stage(
     wire [4 :0] sa   = id_inst[10: 6];
     wire [15:0] imm  = id_inst[15: 0]; 
 
-    /*-------------------- µÚÒ»¼¶ÒëÂëÂß¼­£ºÈ·¶¨µ±Ç°ĞèÒªÒëÂëµÄÖ¸Áî --------------------*/
-    wire inst_reg  = ~|op;
-    wire inst_and  = inst_reg& func[5]&~func[4]&~func[3]& func[2]&~func[1]&~func[0];
-    /*------------------------------------------------------------------------------*/
-
-    /*-------------------- µÚ¶ş¼¶ÒëÂëÂß¼­£ºÉú³É¾ßÌå¿ØÖÆĞÅºÅ --------------------*/
-    // ²Ù×÷ÀàĞÍalutype
-    assign id_alutype_o[2] = 1'b0;
-    assign id_alutype_o[1] = inst_and;
-    assign id_alutype_o[0] = 1'b0;
-
-    // ÄÚ²¿²Ù×÷Âëaluop
-    assign id_aluop_o[7]   = 1'b0;
-    assign id_aluop_o[6]   = 1'b0;
-    assign id_aluop_o[5]   = 1'b0;
-    assign id_aluop_o[4]   = inst_and;
-    assign id_aluop_o[3]   = inst_and;
-    assign id_aluop_o[2]   = inst_and;
-    assign id_aluop_o[1]   = 1'b0;
-    assign id_aluop_o[0]   = 1'b0;
-
-    // Ğ´Í¨ÓÃ¼Ä´æÆ÷Ê¹ÄÜĞÅºÅ
-    assign id_wreg_o       = inst_and;
-    /*------------------------------------------------------------------------------*/
-
-    // ¶ÁÍ¨ÓÃ¼Ä´æÆ÷¶Ñ¶Ë¿Ú1µÄµØÖ·Îªrs×Ö¶Î£¬¶Á¶Ë¿Ú2µÄµØÖ·Îªrt×Ö¶Î
-    assign ra1   = rs;
-    assign ra2   = rt;
-                                            
-    // »ñµÃ´ıĞ´ÈëÄ¿µÄ¼Ä´æÆ÷µÄµØÖ·£¨rt»òrd£©
-    assign id_wa_o      = rd;
-
-    // »ñµÃÔ´²Ù×÷Êı1¡£
-    assign id_src1_o =  rd1;
-
-    // »ñµÃÔ´²Ù×÷Êı2¡£
-    assign id_src2_o =  rd2;           
+    /*-------------------- ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ --------------------*/
+    // R-typeÖ¸ï¿½ï¿½Ê¶ï¿½ï¿½
+    wire inst_reg    = (op == `OP_SPECIAL);
+    wire inst_regimm = (op == `OP_REGIMM);
     
-    assign debug_wb_pc = id_debug_wb_pc;    // ÉÏ°å²âÊÔÊ±Îñ±ØÉ¾³ı¸ÃÓï¾ä      
+    // R-typeï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
+    wire inst_addu  = inst_reg & (func == `FUNC_ADDU);
+    wire inst_add   = inst_reg & (func == `FUNC_ADD);
+    wire inst_sub   = inst_reg & (func == `FUNC_SUB);
+    wire inst_and   = inst_reg & (func == `FUNC_AND);
+    wire inst_or    = inst_reg & (func == `FUNC_OR);
+    wire inst_xor   = inst_reg & (func == `FUNC_XOR);
+    wire inst_sll   = inst_reg & (func == `FUNC_SLL);
+    wire inst_srlv  = inst_reg & (func == `FUNC_SRLV);
+    wire inst_sra   = inst_reg & (func == `FUNC_SRA);
+    wire inst_jalr  = inst_reg & (func == `FUNC_JALR);
+    // custom I-type
+    wire inst_lu12i = (op == `OP_LU12I);
+    wire inst_pcaddu12i = (op == `OP_PCADDU12I);
+    
+    // I-typeÖ¸ï¿½ï¿½Ê¶ï¿½ï¿½
+    wire inst_ori   = (op == `OP_ORI);
+    wire inst_lui   = (op == `OP_LUI);
+    wire inst_andi  = (op == `OP_ANDI);
+    wire inst_addiu = (op == `OP_ADDIU);
+    wire inst_addi  = (op == `OP_ADDI);
+    wire inst_beq   = (op == `OP_BEQ);
+    wire inst_bne   = (op == `OP_BNE);
+    wire inst_lw    = (op == `OP_LW);
+    wire inst_sw    = (op == `OP_SW);
+    wire inst_lb    = (op == `OP_LB);
+    wire inst_sb    = (op == `OP_SB);
+    
+    // REGIMMï¿½ï¿½Ö¸ï¿½ï¿½
+    wire inst_bltz  = inst_regimm & (rt == `RT_BLTZ);
+    /*------------------------------------------------------------------------------*/
+
+    /*-------------------- ï¿½Ú¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Åºï¿½ --------------------*/
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½alutype
+    wire alutype_arith = inst_addu | inst_sub | inst_addiu | inst_addi | inst_lw | inst_sw | inst_lb | inst_sb | inst_pcaddu12i;
+    wire alutype_logic = inst_and | inst_or | inst_xor | inst_ori | inst_andi | inst_lui;
+    wire alutype_shift = inst_sll | inst_srlv | inst_sra;
+    wire alutype_jump  = inst_beq | inst_bne | inst_bltz | inst_jalr;
+    wire alutype_move  = inst_lu12i;
+
+    reg [`ALUTYPE_BUS] alutype_r;
+    always @(*) begin
+        if (alutype_shift) alutype_r = `SHIFT;
+        else if (alutype_logic) alutype_r = `LOGIC;
+        else if (alutype_arith) alutype_r = `ARITH;
+        else if (alutype_jump) alutype_r = `JUMP;
+        else alutype_r = `NOP;
+    end
+    assign id_alutype_o = alutype_r;
+
+    // ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½aluop
+    reg [`ALUOP_BUS] aluop;
+    always @(*) begin
+        case(1'b1)
+            inst_lui:   aluop = `MINIMIPS32_LUI;
+            inst_ori:   aluop = `MINIMIPS32_ORI;
+            inst_andi:  aluop = `MINIMIPS32_ANDI;
+            inst_addiu: aluop = `MINIMIPS32_ADDIU;
+            inst_addu:  aluop = `MINIMIPS32_ADDU;
+            inst_add:   aluop = `MINIMIPS32_ADDU;
+            inst_sub:   aluop = `MINIMIPS32_SUB;
+            inst_and:   aluop = `MINIMIPS32_AND;
+            inst_or:    aluop = `MINIMIPS32_OR;
+            inst_xor:   aluop = `MINIMIPS32_XOR;
+            inst_sll:   aluop = `MINIMIPS32_SLL;
+            inst_srlv:  aluop = `MINIMIPS32_SRLV;
+            inst_sra:   aluop = `MINIMIPS32_SRA;
+            inst_addi:  aluop = `MINIMIPS32_ADDI;
+            inst_jalr:  aluop = `MINIMIPS32_JALR;
+            inst_lu12i: aluop = `MINIMIPS32_LU12I;
+            inst_pcaddu12i: aluop = `MINIMIPS32_PCADDU12I;
+            inst_beq:   aluop = `MINIMIPS32_BEQ;
+            inst_bne:   aluop = `MINIMIPS32_BNE;
+            inst_bltz:  aluop = `MINIMIPS32_BLTZ;
+            inst_lw:    aluop = `MINIMIPS32_LW;
+            inst_sw:    aluop = `MINIMIPS32_SW;
+            inst_lb:    aluop = `MINIMIPS32_LB;
+            inst_sb:    aluop = `MINIMIPS32_SB;
+            default:    aluop = `MINIMIPS32_NOP;
+        endcase
+    end
+    assign id_aluop_o = aluop;
+
+    // Ğ´Í¨ï¿½Ã¼Ä´ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ï¿½ÅºÅ£ï¿½ï¿½ï¿½Ğ©Ö¸ï¿½ï¿½ï¿½ï¿½ÒªĞ´ï¿½Ø¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½
+    wire wreg = inst_addu | inst_sub | inst_and | inst_or | inst_xor |
+                inst_sll | inst_srlv | inst_sra | inst_ori | inst_lui | inst_andi |
+                inst_addiu | inst_addi | inst_jalr | inst_lw | inst_lb;
+    assign id_wreg_o = wreg;
+    
+    // ï¿½Ç·ï¿½ï¿½ï¿½Òªï¿½Ó´æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İµï¿½ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½loadÖ¸ï¿½î£©
+    assign id_mreg_o = inst_lw | inst_lb;
+    /*------------------------------------------------------------------------------*/
+
+    // ï¿½ï¿½Í¨ï¿½Ã¼Ä´ï¿½ï¿½ï¿½ï¿½Ñ¶Ë¿ï¿½1ï¿½Äµï¿½Ö·Îªrsï¿½Ö¶Î£ï¿½ï¿½ï¿½ï¿½Ë¿ï¿½2ï¿½Äµï¿½Ö·Îªrtï¿½Ö¶ï¿½
+    assign ra1 = rs;
+    assign ra2 = rt;
+                                            
+    // ï¿½ï¿½Ã´ï¿½Ğ´ï¿½ï¿½Ä¿ï¿½Ä¼Ä´ï¿½ï¿½ï¿½ï¿½Äµï¿½Ö·ï¿½ï¿½R-typeï¿½ï¿½rdï¿½ï¿½I-typeï¿½ï¿½rtï¿½ï¿½
+    wire use_rd = inst_addu | inst_sub | inst_and | inst_or | inst_xor | inst_sll | inst_srlv | inst_sra | inst_jalr;
+    wire use_rt = inst_ori | inst_lui | inst_andi | inst_addiu | inst_addi | inst_lw | inst_lb;
+    assign id_wa_o = use_rd ? rd : (use_rt ? rt : 5'b0);
+
+    /*-------------------- ï¿½ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ß¼ï¿½ --------------------*/
+    // Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½Ç°ï¿½ï¿½Ñ¡ï¿½ï¿½
+    reg [`REG_BUS] src1_fwd;
+    always @(*) begin
+        if (rs == 5'b0)
+            src1_fwd = `ZERO_WORD;
+        else if (exe2id_wreg && (exe2id_wa == rs))
+            src1_fwd = exe2id_wd;       // ï¿½ï¿½EXEï¿½×¶ï¿½Ç°ï¿½ï¿½
+        else if (mem2id_wreg && (mem2id_wa == rs))
+            src1_fwd = mem2id_wd;       // ï¿½ï¿½MEMï¿½×¶ï¿½Ç°ï¿½ï¿½
+        else
+            src1_fwd = rd1;             // ï¿½Ó¼Ä´ï¿½ï¿½ï¿½ï¿½Ñ¶ï¿½È¡
+    end
+    
+    // Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2ï¿½ï¿½Ç°ï¿½ï¿½Ñ¡ï¿½ï¿½
+    reg [`REG_BUS] src2_fwd;
+    always @(*) begin
+        if (rt == 5'b0)
+            src2_fwd = `ZERO_WORD;
+        else if (exe2id_wreg && (exe2id_wa == rt))
+            src2_fwd = exe2id_wd;       // ï¿½ï¿½EXEï¿½×¶ï¿½Ç°ï¿½ï¿½
+        else if (mem2id_wreg && (mem2id_wa == rt))
+            src2_fwd = mem2id_wd;       // ï¿½ï¿½MEMï¿½×¶ï¿½Ç°ï¿½ï¿½
+        else
+            src2_fwd = rd2;             // ï¿½Ó¼Ä´ï¿½ï¿½ï¿½ï¿½Ñ¶ï¿½È¡
+    end
+    /*------------------------------------------------------*/
+    
+    /*-------------------- ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¹ --------------------*/
+    // ï¿½ï¿½ï¿½ï¿½Õ¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ori, andiï¿½ï¿½
+    wire [31:0] imm_zero_ext = {16'h0, imm};
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½addiu, lw, sw, lb, sb, beq, bne, bltzï¿½ï¿½
+    wire [31:0] imm_sign_ext = {{16{imm[15]}}, imm};
+    // LUIï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    wire [31:0] imm_lui = {imm, 16'h0};
+    // LU12I: ä½¿ç”¨ imm[11:0] æ”¾äºé«˜ä½ (imm << 20)
+    // æ—§å†™æ³•ä½¿ç”¨äº†ç´¢å¼•è¡¨è¾¾å¼ ([31:0])ï¼ŒæŸäº›æ¨¡æ‹Ÿå™¨ä¸æ”¯æŒï¼Œæ”¹ä¸ºç›´æ¥æ‹¼æ¥ã€‚
+    wire [31:0] imm_lu12i = {imm[11:0], 20'h0};
+    // PCADDU12I: 12-bit zero-extended immediate
+    wire [31:0] imm_u12_zero = {20'h0, imm[11:0]};
+    /*----------------------------------------------------*/
+
+    // ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1
+    // sll/sra ä½¿ç”¨ sa å­—æ®µï¼ˆR-type çš„ç§»ä½ç«‹å³æ•°ï¼‰
+    wire use_sa = inst_sll | inst_sra;
+    // pcaddu12i ä½¿ç”¨ PC ä½œä¸º src1
+    assign id_src1_o = inst_pcaddu12i ? id_pc_i : (use_sa ? {27'b0, sa} : src1_fwd);
+
+    // ï¿½ï¿½ï¿½Ô´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½2
+    // R-typeÖ¸ï¿½ï¿½Ê¹ï¿½ï¿½rtï¿½ï¿½I-typeï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    wire use_imm = inst_ori | inst_lui | inst_andi | inst_addiu | inst_addi | inst_lw | inst_sw | inst_lb | inst_sb | inst_pcaddu12i | inst_lu12i;
+    wire use_zero_ext = inst_ori | inst_andi;
+    wire use_sign_ext = inst_addiu | inst_addi | inst_lw | inst_sw | inst_lb | inst_sb;
+    wire use_lui_imm = inst_lui;
+
+    assign id_src2_o = inst_lu12i ? imm_lu12i :
+                       inst_pcaddu12i ? imm_u12_zero :
+                       use_lui_imm ? imm_lui :
+                       use_zero_ext ? imm_zero_ext :
+                       use_sign_ext ? imm_sign_ext :
+                       src2_fwd;
+    
+    // storeÖ¸ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½İ£ï¿½rtï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Öµï¿½ï¿½
+    assign id_din_o = src2_fwd;
+    
+    /*-------------------- ï¿½ï¿½Ö§ï¿½ï¿½×ªï¿½ß¼ï¿½ --------------------*/
+    // ï¿½ï¿½Ö§Ä¿ï¿½ï¿½ï¿½Ö· = PC + 4 + offset*4ï¿½ï¿½MIPSï¿½Ó³Ù²Û»ï¿½ï¿½Æ£ï¿½
+    wire [31:0] branch_offset = {imm_sign_ext[29:0], 2'b00};
+    wire [31:0] branch_target = id_pc_i + 4 + branch_offset;
+    
+    // beqï¿½Ğ¶Ï£ï¿½rs == rt
+    wire beq_taken = inst_beq && (src1_fwd == src2_fwd);
+    // bneï¿½Ğ¶Ï£ï¿½rs != rt
+    wire bne_taken = inst_bne && (src1_fwd != src2_fwd);
+    // bltzï¿½Ğ¶Ï£ï¿½rs < 0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»Îª1ï¿½ï¿½
+    wire bltz_taken = inst_bltz && src1_fwd[31];
+    
+    // ï¿½ï¿½Ö§ï¿½ï¿½×ªï¿½ï¿½Ö¾ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½Ö·ï¼ˆåŒ…å« jalrï¼‰
+    assign branch_flag_o = beq_taken | bne_taken | bltz_taken | inst_jalr;
+    assign branch_addr_o = inst_jalr ? src1_fwd : branch_target;
+    /*------------------------------------------------------*/
+    
+    /*-------------------- load-useÃ°ï¿½Õ¼ï¿½ï¿½ --------------------*/
+    // ï¿½ï¿½ï¿½EXEï¿½×¶ï¿½ï¿½Ç·ï¿½ï¿½ï¿½loadÖ¸ï¿½ï¿½
+    wire exe_is_load = (exe_aluop == `MINIMIPS32_LW) || (exe_aluop == `MINIMIPS32_LB);
+    
+    // ï¿½ï¿½ï¿½EXEï¿½×¶ï¿½ï¿½ï¿½loadÖ¸ï¿½î£¬ï¿½ï¿½ï¿½ï¿½Ä¿ï¿½ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ëµ±Ç°IDï¿½×¶ï¿½Ê¹ï¿½Ãµï¿½Ô´ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½Í¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½Í£
+    wire load_use_rs = exe_is_load && exe2id_wreg && (exe2id_wa != 5'b0) && (exe2id_wa == rs);
+    wire load_use_rt = exe_is_load && exe2id_wreg && (exe2id_wa != 5'b0) && (exe2id_wa == rt) && 
+                       (inst_addu | inst_sub | inst_and | inst_or | inst_xor | inst_srlv |
+                        inst_beq | inst_bne | inst_sw | inst_sb);
+    
+    assign stallreq = load_use_rs | load_use_rt;
+    /*----------------------------------------------------------*/
+    
+    assign debug_wb_pc = id_debug_wb_pc;    // ï¿½Ï°ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½É¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½      
 
 endmodule

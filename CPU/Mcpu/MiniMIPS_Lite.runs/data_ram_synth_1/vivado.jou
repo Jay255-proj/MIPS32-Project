@@ -2,11 +2,11 @@
 # Vivado v2018.3 (64-bit)
 # SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
 # IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
-# Start of session at: Thu Jan 29 16:45:16 2026
-# Process ID: 35424
-# Current directory: D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1
+# Start of session at: Fri Jan 30 20:06:07 2026
+# Process ID: 46684
+# Current directory: D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1
 # Command line: vivado.exe -log data_ram.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source data_ram.tcl
-# Log file: D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1/data_ram.vds
-# Journal file: D:/DevelopPrograms/mips32-project/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1\vivado.jou
+# Log file: D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1/data_ram.vds
+# Journal file: D:/DevelopPrograms/mips-implement/CPU/Mcpu/MiniMIPS_Lite.runs/data_ram_synth_1\vivado.jou
 #-----------------------------------------------------------
 source data_ram.tcl -notrace

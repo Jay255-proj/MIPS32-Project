@@ -11,9 +11,9 @@ echo "Please update the PATH and LD_LIBRARY_PATH variables below, before executi
 exit
 
 if [ -z "$PATH" ]; then
-  PATH=E:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/bin/nt64;E:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/lib/nt64:E:/Xilinx2018/Vivado/2018.3/bin
+  PATH=D:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/bin/nt64;D:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/lib/nt64:D:/Xilinx2018/Vivado/2018.3/bin
 else
-  PATH=E:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/bin/nt64;E:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/lib/nt64:E:/Xilinx2018/Vivado/2018.3/bin:$PATH
+  PATH=D:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/bin/nt64;D:/Xilinx2018/Vivado/2018.3/ids_lite/ISE/lib/nt64:D:/Xilinx2018/Vivado/2018.3/bin:$PATH
 fi
 export PATH
 
@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='D:/project/cslab/mips/SoC/MiniMIPS32_Lite_FullSyS.runs/synth_1'
+HD_PWD='D:/DevelopPrograms/mips32-project/SoC/MiniMIPS32_Lite_FullSyS.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log
@@ -40,4 +40,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+EAStep vivado -log design_test_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_test_wrapper.tcl

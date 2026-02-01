@@ -1,59 +1,109 @@
 `timescale 1ns / 1ns
 
-/*------------------- È«¾Ö²ÎÊý -------------------*/
-`define RST_ENABLE      1'b0                // ¸´Î»ÐÅºÅÓÐÐ§
-`define RST_DISABLE     1'b1                // ¸´Î»ÐÅºÅÎÞÐ§
-`define ZERO_WORD       32'h00000000        // 32Î»µÄÊýÖµ0
-`define WRITE_ENABLE    1'b1                // Ê¹ÄÜÐ´
-`define WRITE_DISABLE   1'b0                // ½ûÖ¹Ð´
-`define READ_ENABLE     1'b1                // Ê¹ÄÜ¶Á
-`define READ_DISABLE    1'b0                // ½ûÖ¹¶Á
-`define ALUOP_BUS       7 : 0               // ÒëÂë½×¶ÎµÄÊä³öaluop_oµÄ¿í¶È
-`define SHIFT_ENABLE    1'b1                // ÒÆÎ»Ö¸ÁîÊ¹ÄÜ
-`define ALUTYPE_BUS     2 : 0               // ÒëÂë½×¶ÎµÄÊä³öalutype_oµÄ¿í¶È
-`define TRUE_V          1'b1                // Âß¼­"Õæ"
-`define FALSE_V         1'b0                // Âß¼­"¼Ù"
-`define WORD_BUS        31: 0               // 32Î»¿í
-`define DOUBLE_REG_BUS  63: 0               // Á½±¶µÄÍ¨ÓÃ¼Ä´æÆ÷µÄÊý¾ÝÏß¿í¶È
-`define RT_ENABLE       1'b1                // rtÑ¡ÔñÊ¹ÄÜ
-`define SIGNED_EXT      1'b1                // ·ûºÅÀ©Õ¹Ê¹ÄÜ
-`define IMM_ENABLE      1'b1                // Á¢¼´ÊýÑ¡ÔñÊ¹ÄÜ
-`define UPPER_ENABLE    1'b1                // Á¢¼´ÊýÒÆÎ»Ê¹ÄÜ
-`define MREG_ENABLE     1'b1                // Ð´»Ø½×¶Î´æ´¢Æ÷½á¹ûÑ¡ÔñÐÅºÅ
-`define BSEL_BUS        3 : 0               // Êý¾Ý´æ´¢Æ÷×Ö½ÚÑ¡ÔñÐÅºÅ¿í¶È
-`define PC_INIT         32'h80000000        // PC³õÊ¼Öµ
+/*------------------- È«ï¿½Ö²ï¿½ï¿½ï¿½ -------------------*/
+`define RST_ENABLE      1'b0                // ï¿½ï¿½Î»ï¿½Åºï¿½ï¿½ï¿½Ð§
+`define RST_DISABLE     1'b1                // ï¿½ï¿½Î»ï¿½Åºï¿½ï¿½ï¿½Ð§
+`define ZERO_WORD       32'h00000000        // 32Î»ï¿½ï¿½ï¿½ï¿½Öµ0
+`define WRITE_ENABLE    1'b1                // Ê¹ï¿½ï¿½Ð´
+`define WRITE_DISABLE   1'b0                // ï¿½ï¿½Ö¹Ð´
+`define READ_ENABLE     1'b1                // Ê¹ï¿½Ü¶ï¿½
+`define READ_DISABLE    1'b0                // ï¿½ï¿½Ö¹ï¿½ï¿½
+`define ALUOP_BUS       7 : 0               // ï¿½ï¿½ï¿½ï¿½×¶Îµï¿½ï¿½ï¿½ï¿½aluop_oï¿½Ä¿ï¿½ï¿½ï¿½
+`define SHIFT_ENABLE    1'b1                // ï¿½ï¿½Î»Ö¸ï¿½ï¿½Ê¹ï¿½ï¿½
+`define ALUTYPE_BUS     2 : 0               // ï¿½ï¿½ï¿½ï¿½×¶Îµï¿½ï¿½ï¿½ï¿½alutype_oï¿½Ä¿ï¿½ï¿½ï¿½
+`define TRUE_V          1'b1                // ï¿½ß¼ï¿½"ï¿½ï¿½"
+`define FALSE_V         1'b0                // ï¿½ß¼ï¿½"ï¿½ï¿½"
+`define WORD_BUS        31: 0               // 32Î»ï¿½ï¿½
+`define DOUBLE_REG_BUS  63: 0               // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¨ï¿½Ã¼Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¿ï¿½ï¿½ï¿½
+`define RT_ENABLE       1'b1                // rtÑ¡ï¿½ï¿½Ê¹ï¿½ï¿½
+`define SIGNED_EXT      1'b1                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¹Ê¹ï¿½ï¿½
+`define IMM_ENABLE      1'b1                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½Ê¹ï¿½ï¿½
+`define UPPER_ENABLE    1'b1                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»Ê¹ï¿½ï¿½
+`define MREG_ENABLE     1'b1                // Ð´ï¿½Ø½×¶Î´æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½Åºï¿½
+`define BSEL_BUS        3 : 0               // ï¿½ï¿½ï¿½Ý´æ´¢ï¿½ï¿½ï¿½Ö½ï¿½Ñ¡ï¿½ï¿½ï¿½ÅºÅ¿ï¿½ï¿½ï¿½
+`define PC_INIT         32'h80000000        // PCï¿½ï¿½Ê¼Öµ
 
-/*------------------- Ö¸Áî×Ö²ÎÊý -------------------*/
-`define INST_ADDR_BUS   31: 0               // Ö¸ÁîµÄµØÖ·¿í¶È
-`define INST_BUS        31: 0               // Ö¸ÁîµÄÊý¾Ý¿í¶È
+/*------------------- Ö¸ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ï¿½ -------------------*/
+`define INST_ADDR_BUS   31: 0               // Ö¸ï¿½ï¿½Äµï¿½Ö·ï¿½ï¿½ï¿½ï¿½
+`define INST_BUS        31: 0               // Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½
 
-// ²Ù×÷ÀàÐÍalutype
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½alutype
 `define NOP             3'b000
 `define ARITH           3'b001
 `define LOGIC           3'b010
 `define MOVE            3'b011
 `define SHIFT           3'b100
+`define JUMP            3'b101              // ï¿½ï¿½×ªÖ¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-// ÄÚ²¿²Ù×÷Âëaluop
-`define MINIMIPS32_LUI             8'h05
-`define MINIMIPS32_MFHI            8'h0C
-`define MINIMIPS32_MFLO            8'h0D
-`define MINIMIPS32_SLL             8'h11
-`define MINIMIPS32_MULT            8'h14
-`define MINIMIPS32_ADD             8'h18
-`define MINIMIPS32_ADDIU           8'h19
-`define MINIMIPS32_SUBU            8'h1B
-`define MINIMIPS32_AND             8'h1C
-`define MINIMIPS32_ORI             8'h1D
-`define MINIMIPS32_SLT             8'h26
-`define MINIMIPS32_SLTIU           8'h27
-`define MINIMIPS32_LB              8'h90
-`define MINIMIPS32_LW              8'h92
-`define MINIMIPS32_SB              8'h98
-`define MINIMIPS32_SW              8'h9A
+/*------------------- MIPS32Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ -------------------*/
+// R-typeÖ¸ï¿½ï¿½ï¿½opï¿½Ö¶Î¾ï¿½Îª6'b000000
+`define OP_SPECIAL      6'b000000           // R-typeÖ¸ï¿½ï¿½
+`define OP_REGIMM       6'b000001           // REGIMMï¿½ï¿½Ö¸ï¿½ï¿½(bltzï¿½ï¿½)
 
-/*------------------- Í¨ÓÃ¼Ä´æÆ÷¶Ñ²ÎÊý -------------------*/
-`define REG_BUS         31: 0               // ¼Ä´æÆ÷Êý¾Ý¿í¶È
-`define REG_ADDR_BUS    4 : 0               // ¼Ä´æÆ÷µÄµØÖ·¿í¶È
-`define REG_NUM         32                  // ¼Ä´æÆ÷ÊýÁ¿32¸ö
-`define REG_NOP         5'b00000            // ÁãºÅ¼Ä´æÆ÷
+// I-typeÖ¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+`define OP_ORI          6'b001101           // ori
+`define OP_LUI          6'b001111           // lui
+`define OP_ANDI         6'b001100           // andi
+`define OP_ADDIU        6'b001001           // addiu
+`define OP_ADDI         6'b001000           // addi
+`define OP_BEQ          6'b000100           // beq
+`define OP_BNE          6'b000101           // bne
+`define OP_LW           6'b100011           // lw
+`define OP_SW           6'b101011           // sw
+`define OP_LB           6'b100000           // lb
+`define OP_SB           6'b101000           // sb
+
+// R-typeÖ¸ï¿½ï¿½funcï¿½Ö¶ï¿½
+`define FUNC_ADDU       6'b100001           // addu
+`define FUNC_ADD        6'b100000           // add (signed)
+`define FUNC_SUB        6'b100010           // sub
+`define FUNC_AND        6'b100100           // and
+`define FUNC_OR         6'b100101           // or
+`define FUNC_XOR        6'b100110           // xor
+`define FUNC_SLL        6'b000000           // sll
+`define FUNC_SRLV       6'b000110           // srlv
+`define FUNC_SRA        6'b000011           // sra
+`define FUNC_JALR       6'b001001           // jalr
+`define OP_LU12I        6'b011000           // lu12i (custom)
+`define OP_PCADDU12I    6'b011001           // pcaddu12i (custom)
+
+// REGIMMï¿½ï¿½Ö¸ï¿½ï¿½rtï¿½Ö¶ï¿½
+`define RT_BLTZ         5'b00000            // bltz
+
+// ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½aluopï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ð½×¶Î£ï¿½
+`define MINIMIPS32_LUI             8'h01
+`define MINIMIPS32_ORI             8'h02
+`define MINIMIPS32_ANDI            8'h03
+`define MINIMIPS32_ADDIU           8'h04
+`define MINIMIPS32_ADDI            8'h14
+`define MINIMIPS32_ADDU            8'h05
+`define MINIMIPS32_SUB             8'h06
+`define MINIMIPS32_AND             8'h07
+`define MINIMIPS32_OR              8'h08
+`define MINIMIPS32_XOR             8'h09
+`define MINIMIPS32_SLL             8'h0A
+`define MINIMIPS32_SRLV            8'h0B
+`define MINIMIPS32_SRA             8'h15
+`define MINIMIPS32_LU12I          8'h20
+`define MINIMIPS32_PCADDU12I      8'h21
+`define MINIMIPS32_BEQ             8'h0C
+`define MINIMIPS32_BNE             8'h0D
+`define MINIMIPS32_BLTZ            8'h0E
+`define MINIMIPS32_LW              8'h10
+`define MINIMIPS32_SW              8'h11
+`define MINIMIPS32_LB              8'h12
+`define MINIMIPS32_SB              8'h13
+`define MINIMIPS32_JALR            8'h16
+`define MINIMIPS32_NOP             8'h00
+
+/*------------------- Í¨ï¿½Ã¼Ä´ï¿½ï¿½ï¿½ï¿½Ñ²ï¿½ï¿½ï¿½ -------------------*/
+`define REG_BUS         31: 0               // ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½
+`define REG_ADDR_BUS    4 : 0               // ï¿½Ä´ï¿½ï¿½ï¿½ï¿½Äµï¿½Ö·ï¿½ï¿½ï¿½ï¿½
+`define REG_NUM         32                  // ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½32ï¿½ï¿½
+`define REG_NOP         5'b00000            // ï¿½ï¿½Å¼Ä´ï¿½ï¿½ï¿½
+
+/*------------------- ï¿½ï¿½ï¿½Ý´æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ -------------------*/
+`define DATA_ADDR_BUS   31: 0               // ï¿½ï¿½ï¿½Ý´æ´¢ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½
+`define DATA_BUS        31: 0               // ï¿½ï¿½ï¿½Ý´æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½ï¿½ï¿½
+`define DATA_MEM_NUM    16384               // ï¿½ï¿½ï¿½Ý´æ´¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½64KB / 4 = 16Kï¿½ï¿½
+`define DATA_MEM_ADDR   13: 0               // ï¿½ï¿½ï¿½Ý´æ´¢ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½Î§ï¿½ï¿½14Î»ï¿½ï¿½
